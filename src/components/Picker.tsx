@@ -9,6 +9,7 @@ export type PickerProps<T extends number | string> = {
   selectedValue: T
   onValueChange: (value: T) => void
   options: { label: string; value: T }[]
+  containerStyle?: React.CSSProperties
   style?: React.CSSProperties
 } & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'onChange'>
 
@@ -16,12 +17,14 @@ export const Picker = <T extends number | string>({
   selectedValue,
   onValueChange,
   options,
+  containerStyle,
   style,
   ...props
 }: PickerProps<T>) => {
   const theme = useTheme()
   return (
-    <PickerContainer style={{ flexGrow: 1 }}>
+    <PickerContainer
+      style={{ flexGrow: 1, ...containerStyle }}>
       <select
         value={String(selectedValue)}
         onChange={e => onValueChange(e.target.value as T)}

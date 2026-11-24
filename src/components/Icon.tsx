@@ -9,6 +9,7 @@ import {
   FiCalendar,
   FiCheck,
   FiCheckCircle,
+  FiCircle,
   FiClock,
   FiDelete,
   FiEdit,
@@ -17,6 +18,7 @@ import {
   FiFlag,
   FiInfo,
   FiMapPin,
+  FiMinus,
   FiPlus,
   FiRepeat,
   FiSave,
@@ -30,6 +32,7 @@ import {
   FiX,
 } from 'react-icons/fi'
 import { IoMdStopwatch } from 'react-icons/io'
+import { FaBucket } from 'react-icons/fa6'
 import { Md1xMobiledata, MdFilter1 } from 'react-icons/md'
 
 import { Theme } from '../theme'
@@ -65,6 +68,10 @@ const icons = {
   stopwatch: IoMdStopwatch,
   pin: FiMapPin,
   graph: FiBarChart2,
+  circle: FiCircle,
+  minus: FiMinus,
+  // fontawesome
+  bucket: FaBucket,
   // material
   '1x-mobiledata': Md1xMobiledata,
   'filter-1': MdFilter1,
