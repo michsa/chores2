@@ -1,4 +1,5 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTheme } from '@emotion/react'
 import { sortBy, without } from 'lodash'
 
@@ -18,6 +19,7 @@ type Props = {
 
 const FilteredTasks = ({ filter, query }: Props) => {
   const dispatch = useDispatch()
+  const navigate = useNavigate()
   const theme = useTheme()
 
   const tasks = useSelector(getFilteredTasks, filter).filter(
@@ -34,12 +36,6 @@ const FilteredTasks = ({ filter, query }: Props) => {
     t => -calcUrgency(t) - (isPinned(t.id) ? 1000 : 0)
   )
 
-  // TODO: wire these up when the router lands (singleTaskView / editTask /
-  // completeTask)
-  const viewTask = (id: string) => console.log(`[nav] singleTaskView ${id}`)
-  const editTask = (id: string) => console.log(`[nav] editTask ${id}`)
-  const completeTask = (id: string) => console.log(`[nav] completeTask ${id}`)
-
   return (
     <div style={{ paddingLeft: theme.spacing.xs, paddingRight: theme.spacing.xs }}>
       {sortedTasks.map((item, i) => (
@@ -48,10 +44,10 @@ const FilteredTasks = ({ filter, query }: Props) => {
           <TaskListItem
             item={item}
             isPinned={isPinned(item.id)}
-            onPress={() => viewTask(item.id)}
+            onPress={() => navigate(`/task/${item.id}`)}
             onLongPress={() => togglePin(item.id)}
-            onEdit={() => editTask(item.id)}
-            onComplete={() => completeTask(item.id)}
+            onEdit={() => navigate(`/task/${item.id}/edit`)}
+            onComplete={() => navigate(`/task/${item.id}/complete`)}
           />
         </React.Fragment>
       ))}

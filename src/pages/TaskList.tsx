@@ -1,4 +1,5 @@
 import React, { useContext, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTheme } from '@emotion/react'
 
 import {
@@ -48,6 +49,7 @@ const SearchBar = ({
 
 const TaskList = () => {
   const theme = useTheme()
+  const navigate = useNavigate()
   const [query, setQuery] = useState<string>('')
 
   const filter = useContext(FilterContext)
@@ -72,7 +74,7 @@ const TaskList = () => {
           justifyContent: 'center',
         }}>
         <IconButton
-          onPress={() => console.log('[nav] editTask (new task)')}
+          onPress={() => navigate('/task/new')}
           name="plus"
           variant="primary"
           size="footerButton"

@@ -4,6 +4,7 @@ import { useTheme } from '@emotion/react'
 import {
   FiAlertCircle,
   FiAlertTriangle,
+  FiArrowLeft,
   FiBarChart2,
   FiBookOpen,
   FiCalendar,
@@ -70,6 +71,7 @@ const icons = {
   graph: FiBarChart2,
   circle: FiCircle,
   minus: FiMinus,
+  'arrow-left': FiArrowLeft,
   // fontawesome
   bucket: FaBucket,
   // material

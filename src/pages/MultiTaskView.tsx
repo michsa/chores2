@@ -1,7 +1,15 @@
 import React, { createContext, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useTheme } from '@emotion/react'
+import { startCase } from 'lodash'
 
-import { Row, SpacedList, Text, Button, IconButton } from '../components'
+import {
+  Row,
+  Text,
+  Button,
+  IconButton,
+  Picker,
+} from '../components'
 import TaskList from './TaskList'
 import MultiTaskMetrics from './MultiTaskMetrics'
 import FilterControls from '../components/FilterControls'
@@ -15,19 +23,23 @@ export const FilterContext = createContext<Filter>({
   configs: [],
 })
 
-type Tab = 'taskList' | 'multiTaskMetrics'
+export type MultiTaskTab = 'taskList' | 'metrics'
 
-// NOTE: navigation/params aren't wired up yet (see navigation.md); the
-// selected filter defaults to '_all' until the router lands.
-const MultiTaskView = () => {
+const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
   const theme = useTheme()
-  const filters = useSelector(getFilters) as { [k: FilterID]: Filter }
+  const navigate = useNavigate()
+  const { filterId = '_all' } = useParams()
 
-  const [tab, setTab] = useState<Tab>('taskList')
+  const filters = useSelector(getFilters) as { [k: FilterID]: Filter }
+  const selectedFilter = filters[filterId] ?? {}
+
   const [showFilterControls, toggleFilterControls] = useFlag()
 
-  const filterId: FilterID = '_all'
-  const selectedFilter = filters[filterId] ?? {}
+  const setTab = (next: MultiTaskTab) =>
+    navigate(next === 'metrics' ? `/tasks/${filterId}/metrics` : `/tasks/${filterId}`)
+  const selectFilter = (next: FilterID) => {
+    if (next !== filterId) navigate(`/tasks/${next}`)
+  }
 
   return (
     <FilterContext.Provider value={selectedFilter}>
@@ -35,13 +47,23 @@ const MultiTaskView = () => {
         style={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
+          gap: theme.spacing.m,
           padding: theme.spacing.m,
           backgroundColor: theme.colors.headerBackground,
         }}>
         <Text variant="primary" size="large">
           {selectedFilter?.name ?? 'Tasks'}
         </Text>
+        <div style={{ flex: 1 }}>
+          <Picker
+            selectedValue={filterId}
+            onValueChange={selectFilter}
+            options={Object.values(filters).map(f => ({
+              label: startCase(f.name),
+              value: f.id,
+            }))}
+          />
+        </div>
         <IconButton
           variant="primary"
           size="xlarge"
@@ -66,8 +88,8 @@ const MultiTaskView = () => {
         />
         <Button
           title="Metrics"
-          color={tab === 'multiTaskMetrics' ? 'accent' : 'highlight'}
-          onPress={() => setTab('multiTaskMetrics')}
+          color={tab === 'metrics' ? 'accent' : 'highlight'}
+          onPress={() => setTab('metrics')}
         />
       </Row>
 
