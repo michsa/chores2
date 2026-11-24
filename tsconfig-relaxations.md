@@ -106,6 +106,9 @@ flags above, but useful to know about:
 - `src/utils/filters.ts` — removed `?? 0` from `task.settings.points - task.runningPoints`
   because the expression can never be nullish (TS2869).
 
-Also note: `src/redux/store.ts` was changed to use `redux-persist/lib/storage` (localStorage)
-instead of `@react-native-async-storage/async-storage`, and `src/types/index.ts` no longer
-re-exports `./navigation` (the react-navigation types were deferred until the router is built).
+Also note: `src/redux/store.ts` was changed to persist to localStorage instead of
+`@react-native-async-storage/async-storage`. The storage adapter is defined inline in
+`store.ts` (promises around `localStorage`), rather than using `redux-persist/lib/storage`,
+because that CJS module's default-import interop breaks under Vite's rolldown bundling.
+`src/types/index.ts` no longer re-exports `./navigation` (the react-navigation types were
+deferred until the router is built).

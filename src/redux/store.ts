@@ -15,7 +15,6 @@ import {
   AnyAction,
   ThunkAction,
 } from '@reduxjs/toolkit'
-import storage from 'redux-persist/lib/storage' // localStorage on web
 import { mapValues } from 'lodash'
 
 import { reducer as tasks } from './slices/tasks'
@@ -24,6 +23,16 @@ import { reducer as tags } from './slices/tags'
 import { reducer as categories } from './slices/categories'
 import { reducer as pins } from './slices/pins'
 import { reducer as filters } from './slices/filters'
+
+// localStorage wrapped in promises, matching redux-persist's Storage type.
+// (redux-persist/lib/storage is CJS and its default import interop is broken
+// under Vite's rolldown bundling, so we define the adapter ourselves.)
+const storage = {
+  getItem: (key: string) => Promise.resolve(localStorage.getItem(key)),
+  setItem: (key: string, value: string) =>
+    Promise.resolve(localStorage.setItem(key, value)),
+  removeItem: (key: string) => Promise.resolve(localStorage.removeItem(key)),
+}
 
 const persistConfig = {
   key: 'root',
