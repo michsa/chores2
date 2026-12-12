@@ -1,15 +1,8 @@
 import React, { createContext, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTheme } from '@emotion/react'
-import { startCase } from 'lodash'
 
-import {
-  Row,
-  Text,
-  Button,
-  IconButton,
-  Picker,
-} from '../components'
+import { Row, Text, Button, IconButton } from '../components'
 import TaskList from './TaskList'
 import MultiTaskMetrics from './MultiTaskMetrics'
 import FilterControls from '../components/FilterControls'
@@ -37,9 +30,6 @@ const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
 
   const setTab = (next: MultiTaskTab) =>
     navigate(next === 'metrics' ? `/tasks/${filterId}/metrics` : `/tasks/${filterId}`)
-  const selectFilter = (next: FilterID) => {
-    if (next !== filterId) navigate(`/tasks/${next}`)
-  }
 
   return (
     <FilterContext.Provider value={selectedFilter}>
@@ -47,23 +37,13 @@ const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: theme.spacing.m,
+          justifyContent: 'space-between',
           padding: theme.spacing.m,
           backgroundColor: theme.colors.headerBackground,
         }}>
         <Text variant="primary" size="large">
           {selectedFilter?.name ?? 'Tasks'}
         </Text>
-        <div style={{ flex: 1 }}>
-          <Picker
-            selectedValue={filterId}
-            onValueChange={selectFilter}
-            options={Object.values(filters).map(f => ({
-              label: startCase(f.name),
-              value: f.id,
-            }))}
-          />
-        </div>
         <IconButton
           variant="primary"
           size="xlarge"
