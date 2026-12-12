@@ -5,14 +5,20 @@ import { startCase } from 'lodash'
 import { name, version } from '../../package.json'
 import { getFilters } from '../redux/selectors'
 import { useSelector } from '../hooks'
-import { Button, Text, Section } from '.'
+import { Button, Text, IconButton } from '.'
 
 /**
  * App-wide navigation (the old drawer). Rendered as a persistent sidebar on
  * wide screens and an overlay drawer on narrow ones (see AppLayout).
  * `onNavigate` lets the layout close the narrow drawer after a link is chosen.
  */
-export const MainMenu = ({ onNavigate }: { onNavigate?: () => void }) => {
+export const MainMenu = ({
+  onNavigate,
+  onClose,
+}: {
+  onNavigate?: () => void
+  onClose?: () => void
+}) => {
   const theme = useTheme()
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -24,7 +30,7 @@ export const MainMenu = ({ onNavigate }: { onNavigate?: () => void }) => {
   }
 
   const filterList = Object.values(filters).sort((a, b) =>
-    a.name < b.name ? -1 : a.name > b.name ? 1 : 0
+    a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
   )
   const activeFilter = pathname.startsWith('/tasks/')
     ? pathname.split('/')[2]
@@ -48,19 +54,28 @@ export const MainMenu = ({ onNavigate }: { onNavigate?: () => void }) => {
         padding: theme.spacing.m,
         boxSizing: 'border-box',
       }}>
-      <div style={{
-        marginBottom: theme.spacing.s,
-        display: 'flex',
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center'
-      }}>
-        <Text variant="primary" size="large" color="accent">
-          {name}
-        </Text>
-        <Text size="small" color="placeholderText">
-          v{version}
-        </Text>
+      <div
+        style={{
+          marginBottom: theme.spacing.s,
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'baseline',
+            gap: theme.spacing.m,
+          }}>
+          <Text variant="primary" size="large" color="accent">
+            {name}
+          </Text>
+          <Text size="small" color="placeholderText">
+            v{version}
+          </Text>
+        </div>
+        {onClose && <IconButton name="x" size="large" onPress={onClose} />}
       </div>
 
       <Button title="New Task" icon="plus" onPress={() => go('/task/new')} />
@@ -87,7 +102,6 @@ export const MainMenu = ({ onNavigate }: { onNavigate?: () => void }) => {
       <Link to="/about" onClick={onNavigate} style={linkStyle(false)}>
         About
       </Link>
-
     </nav>
   )
 }
