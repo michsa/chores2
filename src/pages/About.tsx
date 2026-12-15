@@ -1,10 +1,9 @@
 import React from 'react'
 import { version } from '../../package.json'
-import { PageHeader, SpacedList, Text } from '../components'
+import { SpacedList, Text } from '../components'
 
 const About = () => (
   <div>
-    <PageHeader title="About" />
     <SpacedList style={{ padding: 16 }} spacing="s">
       <Text variant="primary">Chores</Text>
       <Text>Version {version}</Text>

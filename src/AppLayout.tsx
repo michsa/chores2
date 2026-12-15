@@ -1,42 +1,63 @@
 import React, { useState } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation, useMatches } from 'react-router-dom'
 import { useTheme } from '@emotion/react'
 import MainMenu from './components/MainMenu'
-import { IconButton } from './components'
+import { IconButton, IconButtonProps, Text, BackButton } from './components'
 import { useMediaQuery } from './useMediaQuery'
+import {
+  HeaderRuntimeProvider,
+  useHeaderRuntime,
+  RouteHandle,
+  HeaderAction,
+} from './header'
 
 // screens at or above this width get the persistent sidebar; below it, the
-// menu becomes an overlay drawer toggled by a floating hamburger
+// menu becomes an overlay drawer
 const WIDE = '(min-width: 760px)'
 const MENU_WIDTH = 240
 
-export const AppLayout = () => {
+const Shell = () => {
   const theme = useTheme()
   const isWide = useMediaQuery(WIDE)
+  const { pathname } = useLocation()
+  const { title: runtimeTitle, handlers } = useHeaderRuntime()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const closeDrawer = () => setDrawerOpen(false)
 
-  // in widescreen the menu can't be closed; on narrow it's a dismissible drawer
-  const closeMenu = isWide ? undefined : closeDrawer
+  // the current route's `handle` declares its header (title/actions)
+  const matches = useMatches()
+  const handle = (matches[matches.length - 1]?.handle ?? {}) as RouteHandle
+  const header = handle.header
+  const effectiveTitle = header?.title ?? runtimeTitle ?? ''
 
+  const closeMenu = isWide ? undefined : closeDrawer
   const showMenu = isWide || drawerOpen
+
+  const actionProps = (
+    a: HeaderAction
+  ): Pick<IconButtonProps, 'color' | 'variant' | 'size'> => ({
+    color: a.color,
+    variant: a.variant,
+    size: a.size,
+  })
+
+  // Detail pages (`/task/...`) always get a back button. Root pages get the
+  // hamburger only when narrow (in widescreen the sidebar provides nav), and
+  // the hamburger is styled like the back arrow (no background).
+  const isDetail = pathname.startsWith('/task/')
+  const leading = isDetail ? (
+    <BackButton />
+  ) : isWide ? null : (
+    <IconButton
+      name="menu"
+      color="text"
+      size="large"
+      onPress={() => setDrawerOpen(true)}
+    />
+  )
 
   return (
     <div style={{ minHeight: '100vh', position: 'relative' }}>
-      {!isWide && (
-        <IconButton
-          name="menu"
-          variant="primary"
-          onPress={() => setDrawerOpen(true)}
-          containerStyle={{
-            position: 'fixed',
-            top: theme.spacing.m,
-            left: theme.spacing.m,
-            zIndex: 20,
-          }}
-        />
-      )}
-
       {showMenu && (
         <>
           {!isWide && (
@@ -53,7 +74,6 @@ export const AppLayout = () => {
               }}
             />
           )}
-          {/* the same aside either docked (pushes content right) or overlaid */}
           <aside
             style={{
               position: 'fixed',
@@ -73,15 +93,40 @@ export const AppLayout = () => {
         </>
       )}
 
-      <div
-        style={{
-          minHeight: '100vh',
-          marginLeft: isWide ? MENU_WIDTH : 0,
-        }}>
-        <Outlet />
+      <div style={{ minHeight: '100vh', marginLeft: isWide ? MENU_WIDTH : 0 }}>
+        <header
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing.s,
+            padding: theme.spacing.m,
+            backgroundColor: theme.colors.headerBackground,
+          }}>
+          {leading}
+          <Text variant="primary" size="large" style={{ flex: 1, minWidth: 0 }}>
+            {effectiveTitle}
+          </Text>
+          {header?.actions?.map(a => (
+            <IconButton
+              key={a.id}
+              name={a.name}
+              onPress={() => handlers[a.id]?.()}
+              {...actionProps(a)}
+            />
+          ))}
+        </header>
+        <main>
+          <Outlet />
+        </main>
       </div>
     </div>
   )
 }
+
+export const AppLayout = () => (
+  <HeaderRuntimeProvider>
+    <Shell />
+  </HeaderRuntimeProvider>
+)
 
 export default AppLayout

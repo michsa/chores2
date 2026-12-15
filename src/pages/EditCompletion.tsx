@@ -12,8 +12,8 @@ import {
   Row,
   SpacedList,
   Icon,
-  PageHeader,
 } from '../components'
+import { usePageHeaderAction } from '../header'
 import PointsRemaining from '../components/PointsRemaining'
 import MultilineTextInput from '../components/MultilineTextInput'
 import NumberInput from '../components/NumberInput'
@@ -63,11 +63,9 @@ const EditCompletion = () => {
 
   const [error, setError] = useState<string | null>(null)
 
-  if (!task) {
-    return <PageHeader title="Complete Task" />
-  }
-
-  const pointsRemaining = task.settings.points - (task.runningPoints ?? 0)
+  const pointsRemaining = task
+    ? task.settings.points - (task.runningPoints ?? 0)
+    : 0
   const defaultDateTime = toDateTime(new Date(), false)
 
   const { form, setField } = useForm<PartialCompletionInput>({
@@ -76,33 +74,26 @@ const EditCompletion = () => {
     isFull: true,
   })
 
-  const defaultNextDate = calcDefaultNextDate(task.settings, form.date)
+  const defaultNextDate = task ? calcDefaultNextDate(task.settings, form.date) : undefined
 
   const onSubmit = () => {
+    if (!task) return
     if (!form.points) return setError('Completion must have points')
     const nextDate = form.nextDate ?? defaultNextDate
     dispatch(completeTask({ ...(form as CompletionInput), nextDate }, task.id))
     navigate(-1)
   }
 
+  usePageHeaderAction('check', onSubmit)
+
   return (
     <div>
-      <PageHeader
-        title="Complete Task"
-        actions={
-          <IconButton
-            variant="primary"
-            size="xlarge"
-            name="check"
-            onPress={onSubmit}
-          />
-        }
-      />
       {error && (
         <div style={{ padding: theme.spacing.s, color: theme.colors.danger }}>
           {error}
         </div>
       )}
+      {task && (
       <SpacedList style={{ margin: theme.spacing.s }} spacing="s">
         <Row as={ViewCard}>
           <Icon name="check" size="large" />
@@ -215,6 +206,7 @@ const EditCompletion = () => {
           />
         </Card>
       </SpacedList>
+      )}
     </div>
   )
 }

@@ -12,7 +12,7 @@ export * from './Button'
 export * from './IconButton'
 export * from './NumberInput'
 export * from './Switch'
-export * from './PageHeader'
+export * from './BackButton'
 
 export type TextInputProps = {
   onChangeText?: (text: string) => void

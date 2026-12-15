@@ -2,7 +2,8 @@ import React, { createContext, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTheme } from '@emotion/react'
 
-import { Row, Text, Button, IconButton } from '../components'
+import { Row, Button } from '../components'
+import { usePageHeaderTitle, usePageHeaderAction } from '../header'
 import TaskList from './TaskList'
 import MultiTaskMetrics from './MultiTaskMetrics'
 import FilterControls from '../components/FilterControls'
@@ -28,31 +29,14 @@ const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
 
   const [showFilterControls, toggleFilterControls] = useFlag()
 
+  usePageHeaderTitle(selectedFilter?.name ?? 'Tasks')
+  usePageHeaderAction('filter', toggleFilterControls)
+
   const setTab = (next: MultiTaskTab) =>
     navigate(next === 'metrics' ? `/tasks/${filterId}/metrics` : `/tasks/${filterId}`)
 
   return (
     <FilterContext.Provider value={selectedFilter}>
-      <header
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: theme.spacing.m,
-          backgroundColor: theme.colors.headerBackground,
-        }}>
-        <Text variant="primary" size="large">
-          {selectedFilter?.name ?? 'Tasks'}
-        </Text>
-        <IconButton
-          variant="primary"
-          size="xlarge"
-          name="filter"
-          color={showFilterControls ? 'accent' : 'highlight'}
-          onPress={toggleFilterControls}
-        />
-      </header>
-
       {showFilterControls && (
         <FilterControls
           config={selectedFilter?.configs?.[0]}

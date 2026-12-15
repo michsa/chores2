@@ -17,13 +17,12 @@ import {
   Card,
   TextInput,
   Icon,
-  IconButton,
   Picker,
   SpacedList,
   Row,
-  PageHeader,
   Section,
 } from '../components'
+import { usePageHeaderAction } from '../header'
 import EditRecurrence from '../components/EditRecurrence'
 import MultilineTextInput from '../components/MultilineTextInput'
 import NumberInput from '../components/NumberInput'
@@ -96,20 +95,10 @@ const EditTask = () => {
     navigate(-1)
   }
 
+  usePageHeaderAction('save', onSubmit)
+
   return (
     <div>
-      <PageHeader
-        title={id ? 'Edit Task' : 'Add Task'}
-        actions={
-          <IconButton
-            variant="primary"
-            size="xlarge"
-            name="save"
-            color="accent"
-            onPress={onSubmit}
-          />
-        }
-      />
       {error && (
         <div style={{ padding: theme.spacing.s, color: theme.colors.danger }}>
           {error}
