@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { useTheme } from '@emotion/react'
 
 import { useSelector } from '../hooks'
 import { getTags } from '../redux/selectors'
-import { TextInput, TextInputProps, Spacer, Card, Row, Icon, SpacedList, Text } from '.'
+import { TextInput, TextInputProps, Spacer, Card, Row, Icon, SpacedList, Text, Pressable, Box } from '.'
 import { exists } from '../utils'
 
 export type TagsInputProps = Omit<TextInputProps, 'value'> & {
@@ -35,8 +34,6 @@ const useSelectedTags = (initial: string[]) => {
 }
 
 export const TagsInput = ({ value, onUpdate, ...props }: TagsInputProps) => {
-  const theme = useTheme()
-
   const { selectedTags, matchingTags, selectTag, setSelectedTags } =
     useSelectedTags(value)
   const [showTagList, setShowTagList] = useState(false)
@@ -47,33 +44,36 @@ export const TagsInput = ({ value, onUpdate, ...props }: TagsInputProps) => {
   )
 
   return (
-    <SpacedList as={Card} spacing="s">
-      <Row>
-        <Icon name="tag" />
-        <TextInput
-          style={{ flex: 1 }}
-          placeholder="Tags"
-          value={selectedTags.join(' ')}
-          onChangeText={text => setSelectedTags(text.split(' '))}
-          onFocus={() => setShowTagList(true)}
-          onEndEditing={() => setShowTagList(false)}
-          {...props}
-        />
-      </Row>
-      {showTagList && !!matchingTags.length && (
-        <Row spacing="m" style={{ flexWrap: 'wrap' }}>
-          <Icon size="small" name="book-open" />
-          {matchingTags.map((tag, i) => (
-            <React.Fragment key={tag.id}>
-              {i > 0 && <Spacer size="s" />}
-              <div onClick={() => selectTag(tag.name)}>
-                <Text variant="tag">{tag.name}</Text>
-              </div>
-            </React.Fragment>
-          ))}
+    <Card>
+      <SpacedList spacing="s">
+        <Row>
+          <Icon name="tag" />
+          <Box flex={1}>
+            <TextInput
+              placeholder="Tags"
+              value={selectedTags.join(' ')}
+              onChangeText={text => setSelectedTags(text.split(' '))}
+              onFocus={() => setShowTagList(true)}
+              onEndEditing={() => setShowTagList(false)}
+              {...props}
+            />
+          </Box>
         </Row>
-      )}
-    </SpacedList>
+        {showTagList && !!matchingTags.length && (
+          <Row gap="m" wrap="wrap" align="flex-start">
+            <Icon size="small" name="book-open" />
+            {matchingTags.map((tag, i) => (
+              <React.Fragment key={tag.id}>
+                {i > 0 && <Spacer size="s" />}
+                <Pressable onPress={() => selectTag(tag.name)}>
+                  <Text variant="tag">{tag.name}</Text>
+                </Pressable>
+              </React.Fragment>
+            ))}
+          </Row>
+        )}
+      </SpacedList>
+    </Card>
   )
 }
 

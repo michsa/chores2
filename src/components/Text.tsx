@@ -7,13 +7,17 @@ import { Theme } from '../theme'
 type ThemeProps = {
   color?: keyof Theme['colors']
   size?: keyof Theme['fontSizes']
+  weight?: React.CSSProperties['fontWeight']
+  transform?: React.CSSProperties['textTransform']
 }
 export type TextProps = React.HTMLAttributes<HTMLSpanElement> & ThemeProps
 
 const BaseText = styled.span<ThemeProps>(
-  ({ theme, color = 'text', size = 'small' }) => ({
+  ({ theme, color = 'text', size = 'small', weight, transform }) => ({
     color: theme.colors[color],
     fontSize: theme.fontSizes[size],
+    ...(weight !== undefined && { fontWeight: weight }),
+    ...(transform !== undefined && { textTransform: transform }),
   })
 )
 

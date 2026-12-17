@@ -1,15 +1,14 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useTheme } from '@emotion/react'
 import { sortBy, without } from 'lodash'
 
-import { Spacer } from '.'
+import { Box, Spacer } from '.'
 import TaskListItem from './TaskListItem'
 
 import { useSelector, useDispatch } from '../hooks'
 import { getFilteredTasks } from '../redux/selectors'
 import { savePins } from '../redux/thunks'
-import { TaskWithTagsAndCompletions, Filter } from '../types'
+import { Filter } from '../types'
 import { calcUrgency } from '../utils'
 
 type Props = {
@@ -17,10 +16,11 @@ type Props = {
   query?: string
 }
 
+const FOOTER_SPACE = 36 * 2 + 8 // footerButton * 2 + spacer s
+
 const FilteredTasks = ({ filter, query }: Props) => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const theme = useTheme()
 
   const tasks = useSelector(getFilteredTasks, filter).filter(
     task => !query || task.settings.name.includes(query)
@@ -37,7 +37,7 @@ const FilteredTasks = ({ filter, query }: Props) => {
   )
 
   return (
-    <div style={{ paddingLeft: theme.spacing.xs, paddingRight: theme.spacing.xs }}>
+    <Box paddingX="xs">
       {sortedTasks.map((item, i) => (
         <React.Fragment key={item.id + item.runningPoints}>
           {i > 0 && <Spacer size="s" />}
@@ -53,8 +53,8 @@ const FilteredTasks = ({ filter, query }: Props) => {
       ))}
       {/* space at the bottom so the last item can scroll above the floating + button */}
       <Spacer size="s" />
-      <div style={{ minHeight: theme.iconSizes.footerButton * 2 }} />
-    </div>
+      <Box minHeight={FOOTER_SPACE} />
+    </Box>
   )
 }
 

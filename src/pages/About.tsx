@@ -1,10 +1,10 @@
 import React from 'react'
 import { version } from '../../package.json'
-import { SpacedList, Text } from '../components'
+import { SpacedList, Text, Box } from '../components'
 
 const About = () => (
-  <div>
-    <SpacedList style={{ padding: 16 }} spacing="s">
+  <Box padding="l">
+    <SpacedList spacing="s">
       <Text variant="primary">Chores</Text>
       <Text>Version {version}</Text>
       <Text variant="property">
@@ -13,7 +13,7 @@ const About = () => (
         Native app.
       </Text>
     </SpacedList>
-  </div>
+  </Box>
 )
 
 export default About

@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useTheme } from '@emotion/react'
 import { add } from 'date-fns'
 import { maxBy } from 'lodash'
+import styled from '@emotion/styled'
 
 import {
   Card,
@@ -12,6 +12,9 @@ import {
   Row,
   SpacedList,
   Icon,
+  Box,
+  ErrorBanner,
+  Pressable,
 } from '../components'
 import { usePageHeaderAction } from '../header'
 import PointsRemaining from '../components/PointsRemaining'
@@ -37,6 +40,10 @@ type PartialCompletionInput = Omit<CompletionInput, 'points'> & {
   notes?: string
 }
 
+const NoUnderline = styled(Text)(({ theme }) => ({
+  borderBottomColor: theme.colors.foreground,
+}))
+
 const calcDefaultNextDate = (
   settings: TaskSettings,
   completionDate: DateTime
@@ -55,7 +62,6 @@ const calcDefaultNextDate = (
 }
 
 const EditCompletion = () => {
-  const theme = useTheme()
   const navigate = useNavigate()
   const { id = '' } = useParams()
   const dispatch = useDispatch()
@@ -87,116 +93,121 @@ const EditCompletion = () => {
   usePageHeaderAction('check', onSubmit)
 
   return (
-    <div>
-      {error && (
-        <div style={{ padding: theme.spacing.s, color: theme.colors.danger }}>
-          {error}
-        </div>
-      )}
+    <Box>
+      {error && <ErrorBanner>{error}</ErrorBanner>}
       {task && (
-      <SpacedList style={{ margin: theme.spacing.s }} spacing="s">
-        <Row as={ViewCard}>
-          <Icon name="check" size="large" />
-          <Text size="large">{task.settings.name}</Text>
-        </Row>
-        <Row as={Card}>
+      <SpacedList margin="s" spacing="s">
+        <ViewCard>
+          <Row>
+            <Icon name="check" size="large" />
+            <Text size="large">{task.settings.name}</Text>
+          </Row>
+        </ViewCard>
+        <Card>
           <DateTimeInput
             icon="stopwatch"
             value={form.date}
             onChange={setField('date')}
             maximumDate={add(new Date(), { days: 1 })}
           />
-        </Row>
+        </Card>
         <Row>
-          <Row as={Card} style={{ flex: 3 }}>
-            <Icon name="star" />
-            <NumberInput
-              placeholder="Pts"
-              style={{ flex: 1 }}
-              minValue={1}
-              maxValue={255}
-              value={form.points}
-              onChangeText={p => {
-                setField('points')(p)
-                setField('isFull')(p !== undefined && p >= pointsRemaining)
-              }}
-            />
-            <Text>of</Text>
-            <PointsRemaining {...task} />
-          </Row>
-          <div style={{ flex: 4, cursor: 'pointer' }} onClick={() => setField('isFull')(!form.isFull)}>
-            <Row as={Card}>
-              <Icon name={form.isFull ? 'check-circle' : 'circle'} />
-              <Text style={{ flex: 1 }}>
-                {form.isFull ? 'Complete!' : 'Partial'}
-              </Text>
-              <Switch value={form.isFull} onChange={setField('isFull')} />
+          <Card flex={3}>
+            <Row>
+              <Icon name="star" />
+              <Box flex={1}>
+                <NumberInput
+                  placeholder="Pts"
+                  minValue={1}
+                  maxValue={255}
+                  value={form.points}
+                  onChangeText={p => {
+                    setField('points')(p)
+                    setField('isFull')(p !== undefined && p >= pointsRemaining)
+                  }}
+                />
+              </Box>
+              <Text>of</Text>
+              <PointsRemaining {...task} />
             </Row>
-          </div>
+          </Card>
+          <Pressable flex={4} onPress={() => setField('isFull')(!form.isFull)}>
+            <Card>
+              <Row>
+                <Icon name={form.isFull ? 'check-circle' : 'circle'} />
+                <Box flex={1}>
+                  <Text>{form.isFull ? 'Complete!' : 'Partial'}</Text>
+                </Box>
+                <Switch value={form.isFull} onChange={setField('isFull')} />
+              </Row>
+            </Card>
+          </Pressable>
         </Row>
         {form.isFull && task.settings.type === 'recurring' && (
-          <SpacedList as={Card}>
-            <Row spacing="m" style={{ alignItems: 'flex-end' }}>
-              <Text style={{ flex: 0 }}>
-                Next {task.settings.deadline ? 'deadline' : 'scheduled'}
-              </Text>
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  flex: 1,
-                  justifyContent: 'flex-end',
-                }}>
-                {task.settings.scheduled && (
-                  <Row>
-                    <Icon size="small" color="placeholderText" name="calendar" />
-                    <Text color="placeholderText">
-                      {printDate(task.settings.scheduled)}
-                    </Text>
-                  </Row>
-                )}
-                {task.settings.deadline && (
-                  <Row>
-                    <Icon size="small" color="placeholderText" name="alert-circle" />
-                    <Text color="placeholderText">
-                      {printDate(task.settings.deadline)}
-                    </Text>
-                  </Row>
-                )}
-                <Row style={{ marginLeft: theme.spacing.s }}>
-                  <Icon size="small" color="placeholderText" name="repeat" />
-                  <Text color="placeholderText">
-                    {printInterval(task.settings.interval)}
+          <Card>
+            <SpacedList spacing="s">
+              <Row spacing="m" align="flex-end">
+                <Box flex={0}>
+                  <Text>
+                    Next {task.settings.deadline ? 'deadline' : 'scheduled'}
                   </Text>
-                </Row>
-              </div>
-            </Row>
-            {form.nextDate ? (
-              <DateTimeInput
-                icon="repeat"
-                value={form.nextDate}
-                onChange={setField('nextDate')}
-                clearable
-              />
-            ) : (
-              <Row>
-                <Icon name="repeat" />
-                <Text
-                  variant="input"
-                  style={{ flex: 1, borderBottomColor: theme.colors.foreground }}>
-                  {defaultNextDate ? printDate(defaultNextDate, 'long') : ''}
-                </Text>
-                <IconButton
-                  size="small"
-                  name="edit-2"
-                  color="text"
-                  onPress={() => setField('nextDate')(defaultNextDate)}
-                />
+                </Box>
+                <Box
+                  flex={1}
+                  display="flex"
+                  direction="row"
+                  align="center"
+                  wrap="wrap"
+                  justify="flex-end">
+                  {task.settings.scheduled && (
+                    <Row>
+                      <Icon size="small" color="placeholderText" name="calendar" />
+                      <Text color="placeholderText">
+                        {printDate(task.settings.scheduled)}
+                      </Text>
+                    </Row>
+                  )}
+                  {task.settings.deadline && (
+                    <Row>
+                      <Icon size="small" color="placeholderText" name="alert-circle" />
+                      <Text color="placeholderText">
+                        {printDate(task.settings.deadline)}
+                      </Text>
+                    </Row>
+                  )}
+                  <Row marginLeft="s">
+                    <Icon size="small" color="placeholderText" name="repeat" />
+                    <Text color="placeholderText">
+                      {printInterval(task.settings.interval)}
+                    </Text>
+                  </Row>
+                </Box>
               </Row>
-            )}
-          </SpacedList>
+              {form.nextDate ? (
+                <DateTimeInput
+                  icon="repeat"
+                  value={form.nextDate}
+                  onChange={setField('nextDate')}
+                  clearable
+                />
+              ) : (
+                <Row>
+                  <Icon name="repeat" />
+                  <Box flex={1}>
+                    <NoUnderline variant="input">
+                      {defaultNextDate ? printDate(defaultNextDate, 'long') : ''}
+                    </NoUnderline>
+                  </Box>
+                  <IconButton
+                    size="small"
+                    name="edit-2"
+                    color="text"
+                    onPress={() => setField('nextDate')(defaultNextDate)}
+                  />
+                </Row>
+              )}
+            </SpacedList>
+          </Card>
         )}
         <Card>
           <Text>Notes</Text>
@@ -207,7 +218,7 @@ const EditCompletion = () => {
         </Card>
       </SpacedList>
       )}
-    </div>
+    </Box>
   )
 }
 

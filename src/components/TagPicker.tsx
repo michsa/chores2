@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { useTheme } from '@emotion/react'
 import { without } from 'lodash'
 
-import { Icon, Row, IconButton } from '.'
-import { IconName } from './Icon'
+import { Box, Icon, Row, IconButton } from '.'
 import TagList from './TagList'
 import Picker from './Picker'
 import { useSelector } from '../hooks'
@@ -12,7 +10,7 @@ import { getTags } from '../redux/selectors'
 export type TagPickerProps = {
   value: string[]
   onChange: (tags: string[]) => void
-  icon?: IconName
+  icon?: import('./Icon').IconName
   excludeTags?: string[]
   placeholderText?: string
 }
@@ -23,7 +21,6 @@ const TagPicker = ({
   excludeTags = [],
   placeholderText = 'Select tags...',
 }: TagPickerProps) => {
-  const theme = useTheme()
   const tags = useSelector(getTags)
   const [selected, setSelected] = useState<string[]>(value)
 
@@ -36,34 +33,33 @@ const TagPicker = ({
   return (
     <Row>
       <Icon name={icon} />
-      <div
-        style={{
-          flex: 1,
-          borderBottom: `1px solid ${theme.colors.underline}`,
-          paddingBottom: theme.spacing.xs,
-        }}>
+      <Box
+        flex={1}
+        borderBottom="1px solid"
+        borderBottomColor="underline"
+        paddingBottom="xs">
         <TagList
           tags={tags.filter(tag => selected.includes(tag.id))}
           onPressTag={tag =>
             setSelected(currentTags => without(currentTags, tag.id))
           }>
-          <Picker
-            // remount after each selection so the select snaps back to the
-            // placeholder (the picked tag is now shown in the TagList)
-            key={selected.length}
-            selectedValue=""
-            containerStyle={{
-              height: theme.sizes.buttonHeight,
-              minWidth: 100,
-              flexShrink: 1,
-            }}
-            options={[{ label: placeholderText, value: '' }, ...tagOptions]}
-            onValueChange={tag =>
-              tag && setSelected(currentTags => [...currentTags, tag])
-            }
-          />
+          <Box
+            height={42}
+            minWidth={100}
+            shrink={1}>
+            <Picker
+              // remount after each selection so the select snaps back to the
+              // placeholder (the picked tag is now shown in the TagList)
+              key={selected.length}
+              selectedValue=""
+              options={[{ label: placeholderText, value: '' }, ...tagOptions]}
+              onValueChange={tag =>
+                tag && setSelected(currentTags => [...currentTags, tag])
+              }
+            />
+          </Box>
         </TagList>
-      </div>
+      </Box>
       {!!value.length && (
         <IconButton
           name="delete"

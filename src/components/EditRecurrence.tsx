@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Picker } from '.'
+import { Picker, Row, Box } from '.'
 import { Frequency, Interval } from '../types'
 import { useForm } from '../hooks'
 import { frequencyOptions, maybePlural } from '../utils'
@@ -7,11 +7,9 @@ import NumberInput from './NumberInput'
 
 const EditRecurrence = ({
   value = { frequency: Frequency.WEEK, count: 1 },
-  style = {},
   onChange,
 }: {
   value?: Interval
-  style?: React.CSSProperties
   onChange: (r: Interval) => void
 }) => {
   const { form, setField } = useForm<Interval>(value)
@@ -21,31 +19,28 @@ const EditRecurrence = ({
   }, [form])
 
   return (
-    <div
-      style={{
-        ...style,
-        minWidth: 200,
-        display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-around',
-      }}>
-      <NumberInput
-        style={{ flex: 1 }}
-        value={form.count}
-        minValue={1}
-        onChangeText={v => setField('count')(v ?? 1)}
-      />
-      <Picker
-        containerStyle={{ flexGrow: 3, marginLeft: 8 }}
-        selectedValue={form.frequency}
-        onValueChange={setField('frequency')}
-        options={frequencyOptions.map(option => ({
-          ...option,
-          label: maybePlural(option.label, form.count),
-        }))}
-      />
-    </div>
+    <Row
+      flex={1}
+      minWidth={200}
+      justify="space-around">
+      <Box flex={1}>
+        <NumberInput
+          value={form.count}
+          minValue={1}
+          onChangeText={v => setField('count')(v ?? 1)}
+        />
+      </Box>
+      <Box flex={3} marginLeft="m">
+        <Picker
+          selectedValue={form.frequency}
+          onValueChange={setField('frequency')}
+          options={frequencyOptions.map(option => ({
+            ...option,
+            label: maybePlural(option.label, form.count),
+          }))}
+        />
+      </Box>
+    </Row>
   )
 }
 

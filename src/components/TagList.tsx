@@ -1,7 +1,12 @@
 import React from 'react'
-import { useTheme } from '@emotion/react'
+import styled from '@emotion/styled'
+import { Box, Text } from '.'
 import { Tag } from '../types'
-import Text from './Text'
+
+const TagText = styled(Text)<{ $clickable?: boolean }>(({ theme, $clickable }) => ({
+  margin: theme.spacing.xxs,
+  cursor: $clickable ? 'pointer' : undefined,
+}))
 
 export type TagListProps = {
   tags: Tag[]
@@ -14,29 +19,23 @@ export const TagList = ({
   variant = 'default',
   onPressTag,
   children,
-}: TagListProps) => {
-  const theme = useTheme()
-  const spacing = theme.spacing.xxs
-  return (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        flexDirection: 'row',
-        alignItems: 'center',
-        margin: -spacing,
-      }}>
-      {tags.map(t => (
-        <Text
-          key={t.id}
-          variant={variant === 'small' ? 'smallTag' : 'tag'}
-          style={{ margin: spacing, cursor: onPressTag ? 'pointer' : undefined }}
-          onClick={() => onPressTag?.(t)}>
-          {t.name}
-        </Text>
-      ))}
-      {children}
-    </div>
-  )
-}
+}: TagListProps) => (
+  <Box
+    display="flex"
+    direction="row"
+    wrap="wrap"
+    align="center"
+    margin={-2}>
+    {tags.map(t => (
+      <TagText
+        key={t.id}
+        variant={variant === 'small' ? 'smallTag' : 'tag'}
+        $clickable={!!onPressTag}
+        onClick={() => onPressTag?.(t)}>
+        {t.name}
+      </TagText>
+    ))}
+    {children}
+  </Box>
+)
 export default TagList

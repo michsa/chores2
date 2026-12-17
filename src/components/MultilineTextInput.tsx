@@ -3,7 +3,18 @@ import styled from '@emotion/styled'
 import { useTheme } from '@emotion/react'
 import { inputStyle } from '../styles'
 
-const BaseTextarea = styled.textarea(inputStyle)
+const BaseTextarea = styled.textarea(({ theme }) => [
+  inputStyle,
+  {
+    resize: 'none',
+    paddingLeft: 0,
+    paddingRight: 0,
+    paddingTop: theme.spacing.s,
+    paddingBottom: 0,
+    marginTop: 0,
+    overflow: 'hidden',
+  },
+])
 
 export type MultilineTextInputProps = {
   value?: string
@@ -35,18 +46,7 @@ export const MultilineTextInput = ({
       placeholder={placeholder}
       onInput={autoSize}
       onChange={e => onChangeText?.(e.target.value)}
-      style={
-        {
-          resize: 'none',
-          paddingLeft: 0,
-          paddingRight: 0,
-          paddingTop: theme.spacing.s,
-          paddingBottom: 0,
-          marginTop: 0,
-          overflow: 'hidden',
-          ...style,
-        } as React.CSSProperties
-      }
+      style={style}
     />
   )
 }

@@ -1,6 +1,5 @@
 import React, { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useTheme } from '@emotion/react'
 
 import {
   IconButton,
@@ -10,6 +9,8 @@ import {
   TextInput,
   Icon,
   Divider,
+  Box,
+  Floating,
 } from '../components'
 import FilteredTasks from '../components/FilteredTasks'
 import { FilterContext } from './MultiTaskView'
@@ -25,13 +26,14 @@ const SearchBar = ({
   return (
     <Row as={Card} spacing="xs">
       <Icon name="search" />
-      <TextInput
-        ref={ref}
-        placeholder="Search..."
-        style={{ flex: 1 }}
-        value={value}
-        onChangeText={onChange}
-      />
+      <Box flex={1}>
+        <TextInput
+          ref={ref}
+          placeholder="Search..."
+          value={value}
+          onChangeText={onChange}
+        />
+      </Box>
       {!!value && (
         <IconButton
           name="delete"
@@ -48,7 +50,6 @@ const SearchBar = ({
 }
 
 const TaskList = () => {
-  const theme = useTheme()
   const navigate = useNavigate()
   const [query, setQuery] = useState<string>('')
 
@@ -56,30 +57,21 @@ const TaskList = () => {
 
   return (
     <React.Fragment>
-      <SpacedList
-        style={{ paddingLeft: theme.spacing.xs, paddingRight: theme.spacing.xs }}>
+      <SpacedList paddingX="xs">
         <SearchBar value={query} onChange={setQuery} />
       </SpacedList>
 
-      <Divider style={{ marginBottom: 0 }} />
+      <Divider marginBottom={0} />
       <FilteredTasks filter={filter} query={query} />
 
-      <div
-        style={{
-          position: 'fixed',
-          bottom: theme.spacing.s,
-          left: 0,
-          right: 0,
-          display: 'flex',
-          justifyContent: 'center',
-        }}>
+      <Floating bottom="s" justify="center">
         <IconButton
           onPress={() => navigate('/task/new')}
           name="plus"
           variant="primary"
           size="footerButton"
         />
-      </div>
+      </Floating>
     </React.Fragment>
   )
 }

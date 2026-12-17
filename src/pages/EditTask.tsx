@@ -1,13 +1,11 @@
 import React, { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useTheme } from '@emotion/react'
 import { sub } from 'date-fns'
 
 import { useDispatch, useForm, useSelector } from '../hooks'
 import { upsertTask } from '../redux/thunks'
 import { getTaskWithTags } from '../redux/selectors'
 import {
-  TaskSettings,
   TaskSettingsInput,
   Frequency,
 } from '../types'
@@ -21,6 +19,9 @@ import {
   SpacedList,
   Row,
   Section,
+  Box,
+  ErrorBanner,
+  Pressable,
 } from '../components'
 import { usePageHeaderAction } from '../header'
 import EditRecurrence from '../components/EditRecurrence'
@@ -69,7 +70,6 @@ const cleanup = (form: PartialTaskSettingsInput): PartialTaskSettingsInput => {
 }
 
 const EditTask = () => {
-  const theme = useTheme()
   const navigate = useNavigate()
   const { id } = useParams()
   const dispatch = useDispatch()
@@ -98,140 +98,145 @@ const EditTask = () => {
   usePageHeaderAction('save', onSubmit)
 
   return (
-    <div>
-      {error && (
-        <div style={{ padding: theme.spacing.s, color: theme.colors.danger }}>
-          {error}
-        </div>
-      )}
-      <SpacedList style={{ margin: theme.spacing.s }} spacing="s">
+    <Box>
+      {error && <ErrorBanner>{error}</ErrorBanner>}
+      <SpacedList margin="s" spacing="s">
         <Card>
           <TextInput
             autoFocus
             placeholder="Name"
-            style={{ fontSize: theme.fontSizes.large }}
+            fontSize="large"
             value={form.name}
             onChangeText={setField('name')}
           />
         </Card>
-        <SpacedList as={Card}>
-          <Row spacing="xl">
-            <Row style={{ flex: 2 }}>
-              <Icon name="star" />
-              <NumberInput
-                placeholder="Points"
-                style={{ flex: 1 }}
-                maxValue={999}
-                value={form.points}
-                onChangeText={setField('points')}
-              />
-            </Row>
-            <div
-              onClick={() => toggleBucket()}
-              style={{ cursor: 'pointer', flex: 1 }}>
-              <Section>
-                <Row>
-                  <Icon size="regular" name="bucket" />
-                  <Text>Bucket</Text>
-                  <Switch
-                    value={form.type === 'bucket'}
-                    onChange={toggleBucket}
+        <Card>
+          <SpacedList spacing="s">
+            <Row spacing="xl">
+              <Row flex={2}>
+                <Icon name="star" />
+                <Box flex={1}>
+                  <NumberInput
+                    placeholder="Points"
+                    maxValue={999}
+                    value={form.points}
+                    onChangeText={setField('points')}
                   />
-                </Row>
-              </Section>
-            </div>
-          </Row>
-          {form.type === 'bucket' && (
-            <Row>
-              <Icon size="small" name="calendar" />
-              <Text>per</Text>
-              <EditRecurrence
-                value={form.interval}
-                onChange={setField('interval')}
-              />
+                </Box>
+              </Row>
+              <Pressable flex={1} onPress={() => toggleBucket()}>
+                <Section>
+                  <Row>
+                    <Icon size="regular" name="bucket" />
+                    <Text>Bucket</Text>
+                    <Switch
+                      value={form.type === 'bucket'}
+                      onChange={toggleBucket}
+                    />
+                  </Row>
+                </Section>
+              </Pressable>
             </Row>
-          )}
-        </SpacedList>
+            {form.type === 'bucket' && (
+              <Row>
+                <Icon size="small" name="calendar" />
+                <Text>per</Text>
+                <EditRecurrence
+                  value={form.interval}
+                  onChange={setField('interval')}
+                />
+              </Row>
+            )}
+          </SpacedList>
+        </Card>
 
-        <Row as={Card} style={{ flex: 3 }}>
-          <Icon name="flag" />
-          <Picker
-            selectedValue={form.priority}
-            onValueChange={setField('priority')}
-            options={priorityOptions}
-          />
-        </Row>
+        <Card flex={3}>
+          <Row>
+            <Icon name="flag" />
+            <Box flex={1}>
+              <Picker
+                selectedValue={form.priority}
+                onValueChange={setField('priority')}
+                options={priorityOptions}
+              />
+            </Box>
+          </Row>
+        </Card>
 
         <TagsInput value={form.tagNames} onUpdate={setField('tagNames')} />
 
         {!form.scheduled && !form.deadline && form.type !== 'bucket' && (
           <Row spacing="m">
-            <Button
-              style={{ flex: 1 }}
-              icon="calendar"
-              title="Schedule"
-              onPress={() => setField('scheduled')(defaultDateTime)}
-            />
-            <Button
-              style={{ flex: 1 }}
-              icon="alert-circle"
-              title="Set deadline"
-              onPress={() => setField('deadline')(defaultDateTime)}
-            />
+            <Box flex={1}>
+              <Button
+                icon="calendar"
+                title="Schedule"
+                onPress={() => setField('scheduled')(defaultDateTime)}
+              />
+            </Box>
+            <Box flex={1}>
+              <Button
+                icon="alert-circle"
+                title="Set deadline"
+                onPress={() => setField('deadline')(defaultDateTime)}
+              />
+            </Box>
           </Row>
         )}
         {!!(form.scheduled || form.deadline) && (
-          <SpacedList as={Card}>
-            {form.scheduled && (
-              <DateTimeInput
-                clearable
-                value={form.scheduled}
-                onChange={setField('scheduled')}
-                icon="calendar"
-                minimumDate={sub(new Date(), { months: 1 })}
-              />
-            )}
-            {form.deadline && (
-              <DateTimeInput
-                clearable
-                value={form.deadline}
-                onChange={setField('deadline')}
-                icon="alert-circle"
-                minimumDate={sub(new Date(), { months: 1 })}
-              />
-            )}
-            {form.deadline && (
-              <Row>
-                <Icon size="small" name="calendar" />
-                <Text>Schedule</Text>
-                <EditRecurrence
-                  value={form.deadlineWarning}
-                  onChange={setField('deadlineWarning')}
-                />
-                <Text>before</Text>
-              </Row>
-            )}
-            <Row>
-              <Icon size="small" name="repeat" />
-              <Text>
-                {form.type === 'recurring' ? 'Repeat after' : 'Do not repeat'}
-              </Text>
-              {form.type === 'recurring' && (
-                <EditRecurrence
-                  value={form.interval}
-                  onChange={setField('interval')}
+          <Card>
+            <SpacedList spacing="s">
+              {form.scheduled && (
+                <DateTimeInput
+                  clearable
+                  value={form.scheduled}
+                  onChange={setField('scheduled')}
+                  icon="calendar"
+                  minimumDate={sub(new Date(), { months: 1 })}
                 />
               )}
-              <div
-                style={{ flex: 1, paddingLeft: theme.spacing.xl }}
-                onClick={() => toggleRecurring()}>
-                <Switch
-                  value={form.type === 'recurring'}
-                  onChange={toggleRecurring}
+              {form.deadline && (
+                <DateTimeInput
+                  clearable
+                  value={form.deadline}
+                  onChange={setField('deadline')}
+                  icon="alert-circle"
+                  minimumDate={sub(new Date(), { months: 1 })}
                 />
-              </div>
-            </Row>
-          </SpacedList>
+              )}
+              {form.deadline && (
+                <Row>
+                  <Icon size="small" name="calendar" />
+                  <Text>Schedule</Text>
+                  <Box flex={1}>
+                    <EditRecurrence
+                      value={form.deadlineWarning}
+                      onChange={setField('deadlineWarning')}
+                    />
+                  </Box>
+                  <Text>before</Text>
+                </Row>
+              )}
+              <Row>
+                <Icon size="small" name="repeat" />
+                <Text>
+                  {form.type === 'recurring' ? 'Repeat after' : 'Do not repeat'}
+                </Text>
+                {form.type === 'recurring' && (
+                  <EditRecurrence
+                    value={form.interval}
+                    onChange={setField('interval')}
+                  />
+                )}
+                <Pressable flex={1} paddingLeft="xl" onPress={() => toggleRecurring()}>
+                  <Switch
+                    value={form.type === 'recurring'}
+                    onChange={toggleRecurring}
+                  />
+                </Pressable>
+              </Row>
+            </SpacedList>
+          </Card>
         )}
 
         <Card>
@@ -242,7 +247,7 @@ const EditTask = () => {
           />
         </Card>
       </SpacedList>
-    </div>
+    </Box>
   )
 }
 

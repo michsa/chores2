@@ -1,13 +1,13 @@
 import React from 'react'
-import { SpacedList, Text } from '../components'
+import { SpacedList, Text, Box } from '../components'
 
 // placeholder — will hold app settings form
 const Settings = () => (
-  <div>
-    <SpacedList style={{ padding: 16 }}>
+  <Box padding="l">
+    <SpacedList>
       <Text color="placeholderText">Settings UI coming soon.</Text>
     </SpacedList>
-  </div>
+  </Box>
 )
 
 export default Settings

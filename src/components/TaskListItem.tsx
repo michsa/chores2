@@ -1,8 +1,9 @@
 import React from 'react'
 import { useTheme } from '@emotion/react'
+import styled from '@emotion/styled'
 import { sortBy, last } from 'lodash'
 
-import { Text, Icon, IconButton, Spacer, Row, SpacedList } from '.'
+import { Text, Icon, IconButton, Spacer, Row, SpacedList, Box } from '.'
 import PointsRemaining from './PointsRemaining'
 import { isCompleted } from '../utils/filters'
 import { DateTime, TaskWithTagsAndCompletions, Completion } from '../types'
@@ -70,6 +71,38 @@ const LastCompletionSection = ({ completions }: { completions: Completion[] }) =
   ) : null
 }
 
+const TaskItemCard = styled(Box, {
+  shouldForwardProp: prop => prop !== '$borderColor' && prop !== '$clickable',
+})<{
+  $borderColor: string
+  $clickable?: boolean
+}>(({ theme, $borderColor, $clickable }) => ({
+  backgroundColor: theme.colors.foreground,
+  borderRadius: theme.spacing.s,
+  borderLeftWidth: theme.spacing.s,
+  borderLeftStyle: 'solid',
+  borderLeftColor: $borderColor,
+  cursor: $clickable ? 'pointer' : undefined,
+}))
+
+const PointBadge = styled(Box, {
+  shouldForwardProp: prop => prop !== '$background',
+})<{ $background?: keyof Theme['colors'] }>(({ theme, $background = 'highlight' }) => ({
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  paddingLeft: theme.spacing.s,
+  paddingRight: theme.spacing.s,
+  height: theme.iconSizes.xlarge,
+  minWidth: theme.iconSizes.xlarge,
+  borderRadius: theme.spacing.xl,
+  backgroundColor: theme.colors[$background],
+}))
+
+const TaskName = styled(Text)({
+  fontSize: 18,
+})
+
 type Props = {
   isPinned: boolean
   item: TaskWithTagsAndCompletions
@@ -89,65 +122,41 @@ const TaskListItem = ({
 }: Props) => {
   const theme = useTheme()
 
+  const borderColor = isPinned
+    ? theme.colors.pin
+    : isCompleted(item)
+    ? theme.colors.accent
+    : item.settings.deadline
+    ? theme.colors.danger
+    : theme.colors.highlight
+
   return (
-    <div
+    <TaskItemCard
       onClick={onPress}
       onContextMenu={e => {
         e.preventDefault()
         onLongPress?.()
       }}
-      style={{
-        cursor: onPress ? 'pointer' : undefined,
-        backgroundColor: theme.colors.foreground,
-        borderRadius: theme.spacing.s,
-        borderLeftWidth: theme.spacing.s,
-        borderLeftStyle: 'solid',
-        borderColor: isPinned
-          ? theme.colors.pin
-          : isCompleted(item)
-          ? theme.colors.accent
-          : item.settings.deadline
-          ? theme.colors.danger
-          : theme.colors.highlight,
-      }}>
-      <Row
-        style={{
-          paddingLeft: theme.spacing.m,
-          paddingRight: theme.spacing.m,
-          paddingTop: theme.spacing.xs,
-          paddingBottom: theme.spacing.xs,
-        }}>
-        <SpacedList style={{ flex: 1 }} spacing="s" spacer={Spacer}>
+      $borderColor={borderColor}
+      $clickable={!!onPress}>
+      <Row paddingX="m" paddingY="xs">
+        <SpacedList flex={1} spacing="s" spacer={Spacer}>
           <Row>
             {isPinned && <Icon size="small" name="pin" color="pin" />}
-            <Row
-              as={Text}
-              style={{
-                paddingLeft: theme.spacing.s,
-                paddingRight: theme.spacing.s,
-                height: theme.iconSizes.xlarge,
-                minWidth: theme.iconSizes.xlarge,
-                borderRadius: theme.spacing.xl,
-                textAlign: 'center',
-                justifyContent: 'center',
-                backgroundColor: theme.colors.highlight,
-              }}
-              size="regular"
-              color="primaryText"
-              spacing="xs">
+            <PointBadge $background="highlight">
               <PointsRemaining {...item} />
-            </Row>
+            </PointBadge>
 
             {item.settings.type === 'recurring' && (
               <Icon size="small" name="repeat" />
             )}
-            <Text variant="primary" style={{ fontSize: 18 }}>
-              {item.settings.name}
-            </Text>
+            <TaskName variant="primary">{item.settings.name}</TaskName>
           </Row>
           <Row
             spacing="m"
-            style={{ justifyContent: 'flex-start', flex: 0, width: 'auto' }}>
+            justify="flex-start"
+            flex={0}
+            width="auto">
             {!!item.settings.priority && (
               <DetailSection
                 icon="flag"
@@ -198,7 +207,7 @@ const TaskListItem = ({
             )}
           </Row>
         </SpacedList>
-        <SpacedList style={{ alignSelf: 'flex-start' }}>
+        <SpacedList alignSelf="flex-start">
           <Row spacing="l">
             <IconButton
               variant="primary"
@@ -208,27 +217,28 @@ const TaskListItem = ({
               onPress={onEdit}
             />
             {!isCompleted(item) && (
-              <IconButton
-                variant="primary"
-                name="check-circle"
-                color="accent"
-                containerStyle={{ alignSelf: 'flex-start' }}
-                size="xxlarge"
-                onPress={onComplete}
-                disabled={isCompleted(item)}
-              />
+              <Box alignSelf="flex-start">
+                <IconButton
+                  variant="primary"
+                  name="check-circle"
+                  color="accent"
+                  size="xxlarge"
+                  onPress={onComplete}
+                  disabled={isCompleted(item)}
+                />
+              </Box>
             )}
           </Row>
-          <div style={{ alignSelf: 'flex-end' }}>
+          <Box alignSelf="flex-end">
             <DetailSection
               color="placeholderText"
               icon="alert-triangle"
               text={calcUrgency(item).toFixed(2)}
             />
-          </div>
+          </Box>
         </SpacedList>
       </Row>
-    </div>
+    </TaskItemCard>
   )
 }
 

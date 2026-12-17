@@ -1,8 +1,18 @@
 import React, { useState } from 'react'
 import { Outlet, useLocation, useMatches } from 'react-router-dom'
-import { useTheme } from '@emotion/react'
 import MainMenu from './components/MainMenu'
-import { IconButton, IconButtonProps, Text, BackButton } from './components'
+import {
+  IconButton,
+  IconButtonProps,
+  Text,
+  BackButton,
+  AppRoot,
+  AppSidebar,
+  AppBody,
+  AppHeader,
+  AppMain,
+  Box,
+} from './components'
 import { useMediaQuery } from './useMediaQuery'
 import {
   HeaderRuntimeProvider,
@@ -14,10 +24,8 @@ import {
 // screens at or above this width get the persistent sidebar; below it, the
 // menu becomes an overlay drawer
 const WIDE = '(min-width: 760px)'
-const MENU_WIDTH = 240
 
 const Shell = () => {
-  const theme = useTheme()
   const isWide = useMediaQuery(WIDE)
   const { pathname } = useLocation()
   const { title: runtimeTitle, handlers } = useHeaderRuntime()
@@ -57,45 +65,21 @@ const Shell = () => {
   )
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
+    <AppRoot>
       {showMenu && (
-        <aside
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            bottom: 0,
-            width: MENU_WIDTH,
-            overflowY: 'auto',
-            backgroundColor: theme.colors.background,
-            borderRight: `1px solid ${theme.colors.underline}`,
-            ...(isWide
-              ? {}
-              : { zIndex: 31, boxShadow: '0 0 16px rgba(0, 0, 0, 0.4)' }),
-          }}>
+        <AppSidebar $isWide={isWide}>
           <MainMenu onNavigate={closeMenu} onClose={closeMenu} />
-        </aside>
+        </AppSidebar>
       )}
 
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          marginLeft: isWide ? MENU_WIDTH : 0,
-        }}>
-        <header
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: theme.spacing.s,
-            padding: theme.spacing.m,
-            backgroundColor: theme.colors.headerBackground,
-          }}>
+      <AppBody $isWide={isWide}>
+        <AppHeader>
           {leading}
-          <Text variant="primary" size="large" style={{ flex: 1, minWidth: 0 }}>
-            {effectiveTitle}
-          </Text>
+          <Box flex={1} minWidth={0}>
+            <Text variant="primary" size="large">
+              {effectiveTitle}
+            </Text>
+          </Box>
           {header?.actions?.map(a => (
             <IconButton
               key={a.id}
@@ -104,12 +88,12 @@ const Shell = () => {
               {...actionProps(a)}
             />
           ))}
-        </header>
-        <main style={{ flex: 1, display: 'flex', minHeight: 0 }}>
+        </AppHeader>
+        <AppMain>
           <Outlet />
-        </main>
-      </div>
-    </div>
+        </AppMain>
+      </AppBody>
+    </AppRoot>
   )
 }
 

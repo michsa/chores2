@@ -1,6 +1,7 @@
 import React from 'react'
 import { get } from 'lodash'
 import { useTheme } from '@emotion/react'
+import styled from '@emotion/styled'
 import {
   FiAlertCircle,
   FiAlertTriangle,
@@ -104,17 +105,13 @@ export const SmallIcon = (props: IconProps) => (
   <BaseIcon color="text" size="small" {...props} />
 )
 
-export const HeaderIcon = ({ style, ...props }: IconProps) => {
-  const theme = useTheme()
-  return (
-    <BaseIcon
-      size="header"
-      color="accent"
-      style={{ padding: theme.spacing.s, ...style }}
-      {...props}
-    />
-  )
-}
+const HeaderIconBase = styled(BaseIcon)(({ theme }) => ({
+  padding: theme.spacing.s,
+}))
+
+export const HeaderIcon = (props: IconProps) => (
+  <HeaderIconBase size="header" color="accent" {...props} />
+)
 
 export const Icon = variants({
   default: BaseIcon,

@@ -1,7 +1,7 @@
 import React from 'react'
 import styled from '@emotion/styled'
 import { DateTime } from '../types'
-import { Row, Icon, IconButton } from '.'
+import { Row, Icon, IconButton, Box } from '.'
 import { IconName } from './Icon'
 import { inputStyle } from '../styles'
 
@@ -41,11 +41,11 @@ export const DateTimeInput = ({
   maximumDate,
   clearable,
   onChange,
-}: DateTimeInputProps) => {
-  return (
-    <Row spacing="s" style={{ flex: 1 }}>
-      <Icon name={icon} />
-      <Row spacing="xs" style={{ flex: 3 }}>
+}: DateTimeInputProps) => (
+  <Row spacing="s" flex={1}>
+    <Icon name={icon} />
+    <Row spacing="xs" flex={3}>
+      <Box flex={1}>
         <BaseInput
           type="date"
           value={toDateString(value)}
@@ -55,8 +55,10 @@ export const DateTimeInput = ({
             e.target.value && onChange({ date: fromDateString(e.target.value), time: value.time })
           }
         />
-      </Row>
-      <Row spacing="xs" style={{ flex: 2 }}>
+      </Box>
+    </Row>
+    <Row spacing="xs" flex={2}>
+      <Box flex={1}>
         <BaseInput
           type="time"
           value={value.time ? toTimeString(value) : ''}
@@ -65,22 +67,23 @@ export const DateTimeInput = ({
             onChange({ ...value, time: e.target.value.split(':').map(Number) as [number, number] })
           }
         />
-        {value.time && (
-          <IconButton
-            name="x"
-            size="small"
-            onPress={() => onChange({ ...value, time: undefined })}
-          />
-        )}
-      </Row>
-      {clearable && (
+      </Box>
+      {value.time && (
         <IconButton
           name="x"
-          size="regular"
-          onPress={() => onChange(undefined)}
+          size="small"
+          onPress={() => onChange({ ...value, time: undefined })}
         />
       )}
     </Row>
-  )
-}
+    {clearable && (
+      <IconButton
+        name="x"
+        size="regular"
+        onPress={() => onChange(undefined)}
+      />
+    )}
+  </Row>
+)
+
 export default DateTimeInput

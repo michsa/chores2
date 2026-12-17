@@ -1,6 +1,13 @@
 import React from 'react'
+import styled from '@emotion/styled'
 import { TaskSettings } from '../types'
-import { Row, Text, Icon } from '.'
+import { Text, Icon } from '.'
+
+const InlineRow = styled.span(({ theme }) => ({
+  display: 'inline-flex',
+  gap: theme.spacing.xs,
+  alignItems: 'center',
+}))
 
 export const PointsRemaining = ({
   settings,
@@ -14,11 +21,11 @@ export const PointsRemaining = ({
   }
   const pointsRemaining = settings.points - (runningPoints ?? 0)
   return (
-    <Row as={Text} spacing="xs" style={{ display: 'inline-flex' }}>
+    <InlineRow>
       <Text variant="primary">{pointsRemaining}</Text>
       {runningPoints > 0 && <Text>/</Text>}
       {runningPoints > 0 && <Text>{settings.points}</Text>}
-    </Row>
+    </InlineRow>
   )
 }
 export default PointsRemaining

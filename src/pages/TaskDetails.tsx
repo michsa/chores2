@@ -1,6 +1,5 @@
 import React from 'react'
 import { useParams } from 'react-router-dom'
-import { useTheme } from '@emotion/react'
 import { sortBy, reverse, isEmpty } from 'lodash'
 
 import {
@@ -12,7 +11,10 @@ import {
   SpacedList,
   Icon,
   Divider,
+  Box,
+  Centered,
 } from '../components'
+import { useTheme } from '@emotion/react'
 import TagList from '../components/TagList'
 import PointsRemaining from '../components/PointsRemaining'
 import BucketSize from '../components/BucketSize'
@@ -34,57 +36,54 @@ const TaskDetails = () => {
 
   const urgency = task ? calcUrgency({ ...task, completions }) : 0
 
-  if (!task) return <div />
+  if (!task) return null
 
   return (
-    <div style={{ maxWidth: 720, margin: '0 auto' }}>
-      <SpacedList style={{ margin: theme.spacing.s }}>
+    <Centered $maxWidth={720}>
+      <SpacedList margin="s">
         <Row spacing="l" as={ViewCard}>
           {task.settings.type === 'bucket' && (
-            <Icon
-              name="bucket"
-              color="primaryText"
-              style={{
-                backgroundColor: theme.colors.highlight,
-                borderRadius: theme.spacing.xl,
-                paddingTop: theme.spacing.xs + theme.spacing.xxs,
-                paddingBottom: theme.spacing.xs + theme.spacing.xxs,
-                paddingLeft: theme.spacing.s,
-                paddingRight: theme.spacing.s,
-                marginTop: -theme.spacing.xs,
-                marginBottom: -theme.spacing.xs,
-                marginLeft: -theme.spacing.xs,
-                marginRight: -theme.spacing.xs,
-              }}
-            />
+            <Box
+              backgroundColor="highlight"
+              borderRadius="xl"
+              padding="xs"
+              margin={-theme.spacing.xs}>
+              <Icon name="bucket" color="primaryText" />
+            </Box>
           )}
-          <Text variant="primary" size="large" style={{ flex: 1 }}>
-            {task.settings.name}
-          </Text>
+          <Box flex={1}>
+            <Text variant="primary" size="large">
+              {task.settings.name}
+            </Text>
+          </Box>
           <Row>
             <Icon name="alert-triangle" size="small" />
             <Text>{urgency.toFixed(2)}</Text>
           </Row>
         </Row>
         <Row>
-          <Row as={ViewCard} style={{ flex: 2 }}>
-            <Icon name="star" />
-            {task.settings.type === 'bucket' ? (
-              <BucketSize {...task.settings} />
-            ) : (
-              <PointsRemaining {...task} />
-            )}
-          </Row>
-          <Row as={ViewCard} style={{ flex: 3 }}>
-            <Icon name="flag" />
-            <Text variant="primary">
-              {priorityLabel(task.settings.priority)}
-            </Text>
-          </Row>
+          <ViewCard flex={2}>
+            <Row>
+              <Icon name="star" />
+              {task.settings.type === 'bucket' ? (
+                <BucketSize {...task.settings} />
+              ) : (
+                <PointsRemaining {...task} />
+              )}
+            </Row>
+          </ViewCard>
+          <ViewCard flex={3}>
+            <Row>
+              <Icon name="flag" />
+              <Text variant="primary">
+                {priorityLabel(task.settings.priority)}
+              </Text>
+            </Row>
+          </ViewCard>
         </Row>
 
         {(task.settings.scheduled || task.settings.deadline) && (
-          <Row as={ViewCard} style={{ justifyContent: 'space-between' }}>
+          <Row as={ViewCard} justify="space-between">
             {task.settings.scheduled && (
               <Row>
                 <Icon name="calendar" />
@@ -101,7 +100,7 @@ const TaskDetails = () => {
                 </Text>
               </Row>
             )}
-            <SpacedList style={{ alignItems: 'flex-end' }}>
+            <SpacedList alignSelf="flex-end">
               {!isEmpty(task.settings.deadlineWarning) && (
                 <Row>
                   <Icon size="small" name="calendar" />
@@ -120,10 +119,12 @@ const TaskDetails = () => {
           </Row>
         )}
 
-        <Row as={ViewCard}>
-          <Icon name="tag" />
-          <TagList tags={task.tags} />
-        </Row>
+        <ViewCard>
+          <Row>
+            <Icon name="tag" />
+            <TagList tags={task.tags} />
+          </Row>
+        </ViewCard>
 
         {task.settings.notes && (
           <Card>
@@ -136,49 +137,52 @@ const TaskDetails = () => {
           <SpacedList>
             <Divider size="xs" />
 
-            <Row style={{ padding: theme.spacing.xs }}>
+            <Row padding="xs">
               <Icon color="primaryText" size="small" name="check" />
               <Text
                 size="regular"
                 color="primaryText"
-                style={{ fontWeight: '500' }}>
+                weight={500}>
                 Completions
               </Text>
             </Row>
 
             {reverse(sortBy(completions, c => toDate(c.date))).map(c => (
-              <SpacedList key={c.id} as={Card}>
-                <Row style={{ minHeight: theme.iconSizes.xxlarge }}>
-                  <Row style={{ flex: 1 }} spacing="l">
-                    <Icon
-                      name={c.isFull ? 'check-circle' : 'circle'}
-                      color="primaryText"
-                    />
-                    <Row>
-                      <Icon size="small" name="star" />
-                      <Text variant="primary">{c.points}</Text>
+              <Card key={c.id}>
+                <SpacedList spacing="s">
+                  <Row minHeight={theme.iconSizes.xxlarge}>
+                    <Row flex={1} spacing="l">
+                      <Icon
+                        name={c.isFull ? 'check-circle' : 'circle'}
+                        color="primaryText"
+                      />
+                      <Row>
+                        <Icon size="small" name="star" />
+                        <Text variant="primary">{c.points}</Text>
+                      </Row>
+                      <Row>
+                        <Icon size="small" name="stopwatch" />
+                        <Text variant="primary">
+                          {printDate(c.date, 'short')}
+                        </Text>
+                      </Row>
                     </Row>
-                    <Row>
-                      <Icon size="small" name="stopwatch" />
-                      <Text variant="primary">
-                        {printDate(c.date, 'short')}
-                      </Text>
-                    </Row>
+                    <Box marginRight={-theme.spacing.xs}>
+                      <IconButton
+                        size="small"
+                        name="edit-2"
+                        color="text"
+                      />
+                    </Box>
                   </Row>
-                  <IconButton
-                    size="small"
-                    name="edit-2"
-                    color="text"
-                    containerStyle={{ marginRight: -theme.spacing.xs }}
-                  />
-                </Row>
-                {c.notes && <Text>{c.notes}</Text>}
-              </SpacedList>
+                  {c.notes && <Text>{c.notes}</Text>}
+                </SpacedList>
+              </Card>
             ))}
           </SpacedList>
         )}
       </SpacedList>
-    </div>
+    </Centered>
   )
 }
 

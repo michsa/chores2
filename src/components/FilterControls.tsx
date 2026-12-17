@@ -1,7 +1,5 @@
 import React, { useEffect } from 'react'
-import { useTheme } from '@emotion/react'
 import { useForm, useFlags } from '../hooks'
-import { Theme } from '../theme'
 import { FilterConfig, TaskType } from '../types'
 import {
   SpacedList,
@@ -12,22 +10,21 @@ import {
   Picker,
   Text,
   Divider,
+  Box,
 } from '.'
 import TagPicker from './TagPicker'
 import { priorityOptions } from '../utils'
 import NumberInput from './NumberInput'
 
 type FilterComponentProps = {
-  theme: Theme
   state: FilterConfig
   setField: <K extends keyof FilterConfig>(
-    key: K
+    key: K,
   ) => (value: FilterConfig[K]) => void
 }
 
 const TypeWidget = ({ state, setField }: FilterComponentProps) => {
   const { isSet, toggle } = useFlags(state.type)
-  const types: TaskType[] = ['recurring', 'once', 'bucket']
   const toggleType = (x: TaskType) => {
     toggle(x)
     const next = isSet(x)
@@ -66,7 +63,7 @@ const TypeWidget = ({ state, setField }: FilterComponentProps) => {
 const TagWidget = ({ state, setField }: FilterComponentProps) => (
   <Row>
     <Icon name="tag" />
-    <SpacedList spacing="s" style={{ flex: 1 }}>
+    <SpacedList spacing="s" flex={1}>
       <TagPicker
         icon="plus"
         value={state.tagged ?? []}
@@ -100,32 +97,34 @@ const PointsWidget = ({ state, setField }: FilterComponentProps) => {
         disabled
         backgroundColor="highlight"
       />
-      <Row style={{ flex: 2 }}>
-        <NumberInput
-          style={{ flex: 1 }}
-          value={minPoints}
-          maxValue={maxPoints}
-          allowEmpty={true}
-          placeholder="0"
-          onChangeText={value => {
-            const min = value ?? 0
-            const max = maxPoints !== undefined ? Math.max(min, maxPoints) : min
-            setField('points')([min, max])
-          }}
-        />
+      <Row flex={2}>
+        <Box flex={1}>
+          <NumberInput
+            value={minPoints}
+            maxValue={maxPoints}
+            allowEmpty={true}
+            placeholder="0"
+            onChangeText={value => {
+              const min = value ?? 0
+              const max = maxPoints !== undefined ? Math.max(min, maxPoints) : min
+              setField('points')([min, max])
+            }}
+          />
+        </Box>
         <Text>–</Text>
-        <NumberInput
-          style={{ flex: 1 }}
-          value={maxPoints}
-          minValue={minPoints}
-          allowEmpty={true}
-          placeholder="∞"
-          onChangeText={value => {
-            const max = value ?? 0
-            const min = minPoints !== undefined ? Math.min(minPoints, max) : max
-            setField('points')([min, max])
-          }}
-        />
+        <Box flex={1}>
+          <NumberInput
+            value={maxPoints}
+            minValue={minPoints}
+            allowEmpty={true}
+            placeholder="∞"
+            onChangeText={value => {
+              const max = value ?? 0
+              const min = minPoints !== undefined ? Math.min(minPoints, max) : max
+              setField('points')([min, max])
+            }}
+          />
+        </Box>
       </Row>
     </Row>
   )
@@ -138,17 +137,21 @@ const PriorityWidget = ({ state, setField }: FilterComponentProps) => {
   return (
     <Row spacing="s">
       <IconButton name="flag" size="regular" disabled backgroundColor="highlight" />
-      <Picker<number>
-        options={priorityOptions.filter(({ value }) => value <= maxPriority)}
-        selectedValue={minPriority}
-        onValueChange={value => setField('priority')([value, maxPriority])}
-      />
+      <Box flex={1}>
+        <Picker<number>
+          options={priorityOptions.filter(({ value }) => value <= maxPriority)}
+          selectedValue={minPriority}
+          onValueChange={value => setField('priority')([value, maxPriority])}
+        />
+      </Box>
       <Text>–</Text>
-      <Picker<number>
-        options={priorityOptions.filter(({ value }) => value >= minPriority)}
-        selectedValue={maxPriority}
-        onValueChange={value => setField('priority')([minPriority, value])}
-      />
+      <Box flex={1}>
+        <Picker<number>
+          options={priorityOptions.filter(({ value }) => value >= minPriority)}
+          selectedValue={maxPriority}
+          onValueChange={value => setField('priority')([minPriority, value])}
+        />
+      </Box>
     </Row>
   )
 }
@@ -177,29 +180,21 @@ type FilterControlsProps = {
   onChange: (newConfig: FilterConfig) => void
 }
 const FilterControls = ({ config = {}, onChange }: FilterControlsProps) => {
-  const theme = useTheme()
-
   const { form, setField } = useForm<FilterConfig>(config)
 
   useEffect(() => onChange(form), [form])
 
   return (
-    <SpacedList
-      as={Card}
-      style={{
-        marginTop: 0,
-        marginBottom: theme.spacing.s,
-        marginLeft: theme.spacing.xs,
-        marginRight: theme.spacing.xs,
-        paddingLeft: theme.spacing.s,
-      }}>
-      {[TypeWidget, TagWidget, PointsWidget, PriorityWidget, ScheduledWidget].map(
-        (Widget, i) => (
-          <Widget {...{ theme, setField, state: form, key: i }} />
-        )
-      )}
-      <Divider />
-    </SpacedList>
+    <Card marginTop={0} marginBottom="s" marginX="xs" paddingLeft="s">
+      <SpacedList spacing="s">
+        {[TypeWidget, TagWidget, PointsWidget, PriorityWidget, ScheduledWidget].map(
+          (Widget, i) => (
+            <Widget {...{ setField, state: form, key: i }} />
+          ),
+        )}
+        <Divider />
+      </SpacedList>
+    </Card>
   )
 }
 export default FilterControls

@@ -1,6 +1,7 @@
 import React from 'react'
 import { get } from 'lodash'
 import { useTheme } from '@emotion/react'
+import styled from '@emotion/styled'
 import { Theme } from '../theme'
 import { readableText } from '../utils'
 import Icon, { IconProps } from './Icon'
@@ -12,6 +13,30 @@ export type IconButtonProps = IconProps & {
   disabled?: boolean
   onPress?: () => void
 }
+
+const StyledIconButton = styled('button', {
+  shouldForwardProp: prop =>
+    prop !== 'containerStyle' && prop !== 'onPress' && prop !== 'variant',
+})<{
+  $bg: string
+  $fullSize: number
+  $baseSize: number
+  disabled?: boolean
+}>(({ $bg, $fullSize, $baseSize, disabled }) => ({
+  borderRadius: $baseSize,
+  backgroundColor: $bg,
+  display: 'flex',
+  width: $fullSize,
+  height: $fullSize,
+  alignItems: 'center',
+  justifyContent: 'center',
+  padding: 0,
+  border: 'none',
+  cursor: disabled ? 'default' : 'pointer',
+  '&:disabled': {
+    cursor: 'default',
+  },
+}))
 
 export const IconButton = ({
   onPress,
@@ -33,29 +58,20 @@ export const IconButton = ({
       : theme.iconSizes[props.size ?? 'regular']
   const fullSize = baseSize + padding * 2
   return (
-    <button
+    <StyledIconButton
       type="button"
       disabled={disabled}
       onClick={onPress}
-      style={{
-        borderRadius: baseSize,
-        backgroundColor: bg,
-        display: 'flex',
-        width: fullSize,
-        height: fullSize,
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 0,
-        border: 'none',
-        cursor: disabled ? 'default' : 'pointer',
-        ...containerStyle,
-      }}>
+      $bg={bg}
+      $fullSize={fullSize}
+      $baseSize={baseSize}
+      style={containerStyle}>
       <Icon
         size="header"
         color={variant === 'primary' ? readableText(theme, color) : color}
         {...props}
       />
-    </button>
+    </StyledIconButton>
   )
 }
 export default IconButton
