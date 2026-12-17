@@ -1,10 +1,3 @@
-# AGENTS.md — working notes for coding agents
-
-Guidance for AI agents (and humans) working in this repo. Assume you will come
-back to this codebase with no memory of prior sessions; keep these notes current.
-
-## Runbook-critical rules
-
 ### Do NOT kill processes by port — it kills the user's browser
 The dev server is a Vite app the user keeps open in Firefox. Finding processes
 with `lsof -ti tcp:5173` (or `fuser`, or `kill $(lsof ...)`) matches **every**
@@ -15,7 +8,7 @@ websocket**, so `kill` on those PIDs terminates the user's Firefox.
   `lsof -ti tcp:5173 -sTCP:LISTEN`
 - **Prefer not killing it at all.** Vite hot-reloads source edits and
   re-optimizes deps on its own. Reuse a running server; only restart when its
-  own config (`vite.config.ts`, pre-bundling) materially changes.
+  own config (, pre-bundling) materially changes.
 
 ## Project overview
 
@@ -36,15 +29,6 @@ progressive web app.
 - **Styling:** `@emotion/react` + `@emotion/styled`, theme in `src/theme.ts`
 - **Routing:** `react-router-dom` v7 (declarative, in `src/App.tsx`)
 - **Icons:** `react-icons` (curated map in `src/components/Icon.tsx`)
-
-### Commands
-```bash
-npm install          # install
-npm run dev          # dev server -> http://localhost:5173 (hot reload)
-npm run build        # typecheck (tsc -b) + production build + PWA worker
-npm run preview      # serve the production build
-npm run lint         # oxlint
-```
 
 ## Architecture
 
@@ -86,7 +70,7 @@ For new routes: add `header` to the route `handle`; use the two hooks only for
 titles/actions that vary at runtime. No page ever writes header markup or
 header styling.
 
-### Conveniences & gotchas (learned, trust these)
+### Conveniences & gotchas
 
 - **`old/` RN components use RN-only APIs** (`styled.View/Text`, `onPress`,
   `paddingHorizontal`, `FlatList`, `Switch`, datetime picker). Port them to
@@ -109,11 +93,3 @@ header styling.
 - **Deep-link refreshes need SPA fallback.** On the dev server / `vite preview`
   this works; a static host or the generated service worker may need a rewrite
   to `index.html` before deployment.
-
-## Working style
-
-- If confused or stuck, **stop and ask for clarity** rather than guessing.
-- Consult the user on meaningful design decisions (routing, layout, icon lib)
-  before large builds; they've generally been right.
-- Keep generated docs (`tsconfig-relaxations.md`, this file) accurate when the
-  underlying code changes.

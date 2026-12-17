@@ -1,12 +1,11 @@
-import React, { createContext, useState } from 'react'
+import React, { createContext } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useTheme } from '@emotion/react'
 
-import { Row, Button } from '../components'
 import { usePageHeaderTitle, usePageHeaderAction } from '../header'
 import TaskList from './TaskList'
 import MultiTaskMetrics from './MultiTaskMetrics'
 import FilterControls from '../components/FilterControls'
+import ResponsiveTabs from '../components/ResponsiveTabs'
 import { useSelector, useFlag } from '../hooks'
 import { getFilters } from '../redux/selectors'
 import { FilterID, Filter } from '../types'
@@ -20,7 +19,6 @@ export const FilterContext = createContext<Filter>({
 export type MultiTaskTab = 'taskList' | 'metrics'
 
 const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
-  const theme = useTheme()
   const navigate = useNavigate()
   const { filterId = '_all' } = useParams()
 
@@ -32,8 +30,23 @@ const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
   usePageHeaderTitle(selectedFilter?.name ?? 'Tasks')
   usePageHeaderAction('filter', toggleFilterControls)
 
-  const setTab = (next: MultiTaskTab) =>
+  const setTab = (nextId: string) => {
+    const next = nextId as MultiTaskTab
     navigate(next === 'metrics' ? `/tasks/${filterId}/metrics` : `/tasks/${filterId}`)
+  }
+
+  const tabs = [
+    {
+      id: 'taskList',
+      label: 'Tasks',
+      content: <TaskList />,
+    },
+    {
+      id: 'metrics',
+      label: 'Metrics',
+      content: <MultiTaskMetrics />,
+    },
+  ]
 
   return (
     <FilterContext.Provider value={selectedFilter}>
@@ -44,20 +57,11 @@ const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
         />
       )}
 
-      <Row spacing="s" style={{ padding: theme.spacing.s }}>
-        <Button
-          title="Tasks"
-          color={tab === 'taskList' ? 'accent' : 'highlight'}
-          onPress={() => setTab('taskList')}
-        />
-        <Button
-          title="Metrics"
-          color={tab === 'metrics' ? 'accent' : 'highlight'}
-          onPress={() => setTab('metrics')}
-        />
-      </Row>
-
-      {tab === 'taskList' ? <TaskList /> : <MultiTaskMetrics />}
+      <ResponsiveTabs
+        tabs={tabs}
+        activeTabId={tab}
+        onTabChange={setTab}
+      />
     </FilterContext.Provider>
   )
 }

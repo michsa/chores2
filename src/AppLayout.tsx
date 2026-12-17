@@ -57,7 +57,7 @@ const Shell = () => {
   )
 
   return (
-    <div style={{ minHeight: '100vh', position: 'relative' }}>
+    <div style={{ display: 'flex', minHeight: '100vh' }}>
       {showMenu && (
         <aside
           style={{
@@ -77,7 +77,13 @@ const Shell = () => {
         </aside>
       )}
 
-      <div style={{ minHeight: '100vh', marginLeft: isWide ? MENU_WIDTH : 0 }}>
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          marginLeft: isWide ? MENU_WIDTH : 0,
+        }}>
         <header
           style={{
             display: 'flex',
@@ -99,7 +105,7 @@ const Shell = () => {
             />
           ))}
         </header>
-        <main>
+        <main style={{ flex: 1, display: 'flex', minHeight: 0 }}>
           <Outlet />
         </main>
       </div>

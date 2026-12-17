@@ -3,7 +3,6 @@ import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 import AppLayout from './AppLayout'
 import MultiTaskView from './pages/MultiTaskView'
 import SingleTaskView from './pages/SingleTaskView'
-import SingleTaskMetrics from './pages/SingleTaskMetrics'
 import EditTask from './pages/EditTask'
 import EditCompletion from './pages/EditCompletion'
 import About from './pages/About'
@@ -46,7 +45,7 @@ const router = createBrowserRouter([
 
       {
         path: '/task/:id',
-        element: <SingleTaskView />,
+        element: <SingleTaskView tab='details' />,
         handle: header({
           actions: [
             { id: 'delete', name: 'trash-2', color: 'danger' },
@@ -57,8 +56,14 @@ const router = createBrowserRouter([
       },
       {
         path: '/task/:id/metrics',
-        element: <SingleTaskMetrics />,
-        handle: header({ title: 'Metrics' }),
+        element: <SingleTaskView tab='metrics' />,
+        handle: header({
+          actions: [
+            { id: 'delete', name: 'trash-2', color: 'danger' },
+            { id: 'edit', name: 'edit' },
+            { id: 'complete', name: 'check-circle', variant: 'primary', size: 'xlarge' },
+          ],
+        }),
       },
 
       {
