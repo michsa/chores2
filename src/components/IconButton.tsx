@@ -9,30 +9,33 @@ import Icon, { IconProps } from './Icon'
 export type IconButtonProps = IconProps & {
   variant?: 'default' | 'primary'
   backgroundColor?: keyof Theme['colors']
-  containerStyle?: React.CSSProperties
   disabled?: boolean
   onPress?: () => void
 }
 
 const StyledIconButton = styled('button', {
   shouldForwardProp: prop =>
-    prop !== 'containerStyle' && prop !== 'onPress' && prop !== 'variant',
+    prop !== 'bg' &&
+    prop !== 'fullSize' &&
+    prop !== 'baseSize' &&
+    prop !== 'onPress' &&
+    prop !== 'variant',
 })<{
-  $bg: string
-  $fullSize: number
-  $baseSize: number
+  bg: string
+  fullSize: number
+  baseSize: number
   disabled?: boolean
-}>(({ $bg, $fullSize, $baseSize, disabled }) => ({
-  borderRadius: $baseSize,
-  backgroundColor: $bg,
+}>(({ bg, fullSize, baseSize }) => ({
+  borderRadius: baseSize,
+  backgroundColor: bg,
   display: 'flex',
-  width: $fullSize,
-  height: $fullSize,
+  width: fullSize,
+  height: fullSize,
   alignItems: 'center',
   justifyContent: 'center',
   padding: 0,
   border: 'none',
-  cursor: disabled ? 'default' : 'pointer',
+  cursor: 'pointer',
   '&:disabled': {
     cursor: 'default',
   },
@@ -42,7 +45,6 @@ export const IconButton = ({
   onPress,
   color = 'accent',
   backgroundColor,
-  containerStyle,
   variant = 'default',
   disabled,
   ...props
@@ -62,10 +64,9 @@ export const IconButton = ({
       type="button"
       disabled={disabled}
       onClick={onPress}
-      $bg={bg}
-      $fullSize={fullSize}
-      $baseSize={baseSize}
-      style={containerStyle}>
+      bg={bg}
+      fullSize={fullSize}
+      baseSize={baseSize}>
       <Icon
         size="header"
         color={variant === 'primary' ? readableText(theme, color) : color}

@@ -56,7 +56,7 @@ export const MainMenu = ({
           key={f.id}
           to={`/tasks/${f.id}`}
           onClick={onNavigate}
-          $active={f.id === activeFilter}>
+          active={f.id === activeFilter}>
           {startCase(f.name)}
         </MenuLink>
       ))}

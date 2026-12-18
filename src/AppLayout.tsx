@@ -67,12 +67,12 @@ const Shell = () => {
   return (
     <AppRoot>
       {showMenu && (
-        <AppSidebar $isWide={isWide}>
+        <AppSidebar isWide={isWide}>
           <MainMenu onNavigate={closeMenu} onClose={closeMenu} />
         </AppSidebar>
       )}
 
-      <AppBody $isWide={isWide}>
+      <AppBody isWide={isWide}>
         <AppHeader>
           {leading}
           <Box flex={1} minWidth={0}>

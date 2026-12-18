@@ -39,7 +39,7 @@ const TaskDetails = () => {
   if (!task) return null
 
   return (
-    <Centered $maxWidth={720}>
+    <Centered maxWidth={720}>
       <SpacedList margin="s">
         <Row spacing="l" as={ViewCard}>
           {task.settings.type === 'bucket' && (

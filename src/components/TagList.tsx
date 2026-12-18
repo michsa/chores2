@@ -3,9 +3,11 @@ import styled from '@emotion/styled'
 import { Box, Text } from '.'
 import { Tag } from '../types'
 
-const TagText = styled(Text)<{ $clickable?: boolean }>(({ theme, $clickable }) => ({
+const TagText = styled(Text, {
+  shouldForwardProp: prop => prop !== 'clickable',
+})<{ clickable?: boolean }>(({ theme, clickable }) => ({
   margin: theme.spacing.xxs,
-  cursor: $clickable ? 'pointer' : undefined,
+  cursor: clickable ? 'pointer' : undefined,
 }))
 
 export type TagListProps = {
@@ -30,7 +32,7 @@ export const TagList = ({
       <TagText
         key={t.id}
         variant={variant === 'small' ? 'smallTag' : 'tag'}
-        $clickable={!!onPressTag}
+        clickable={!!onPressTag}
         onClick={() => onPressTag?.(t)}>
         {t.name}
       </TagText>

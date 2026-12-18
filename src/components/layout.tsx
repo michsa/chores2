@@ -416,25 +416,39 @@ export const Spacer = styled('div', {
   height: theme.spacing[size],
 }))
 
-
 export const SpacedList = <P extends Record<string, any>>({
-  as: Component = Box,
+  as: Component,
   spacing = 's',
   spacer: SpacerComponent = Spacer,
+  direction = 'column',
+  align,
   children,
   ...props
-}: SpacedListProps<P>) => (
-  <Component {...(props as BoxProps)}>
-    {Children.toArray(children).map((child, i) =>
-      child ? (
-        <React.Fragment key={i}>
-          {i > 0 && <SpacerComponent size={spacing} />}
-          {child}
-        </React.Fragment>
-      ) : null,
-    )}
-  </Component>
-)
+}: SpacedListProps<P>) => {
+  const content = Children.toArray(children).map((child, i) =>
+    child ? (
+      <React.Fragment key={i}>
+        {i > 0 && <SpacerComponent size={spacing} />}
+        {child}
+      </React.Fragment>
+    ) : null,
+  )
+
+  const boxProps = {
+    display: 'flex' as const,
+    direction,
+    align,
+    ...(props as BoxProps),
+  }
+
+  return Component ? (
+    <Box as={Component as any} {...boxProps}>
+      {content}
+    </Box>
+  ) : (
+    <Box {...boxProps}>{content}</Box>
+  )
+}
 
 export const Row = <P extends Record<string, any>>({
   children,
@@ -521,8 +535,8 @@ export const Screen = styled(Box, {
 
 export const Centered = styled(Box, {
   shouldForwardProp: shouldForwardBoxProp,
-})<{ $maxWidth?: number | string }>(({ $maxWidth = 720 }) => ({
-  maxWidth: $maxWidth,
+})(({ maxWidth = 720 }: { maxWidth?: number | string }) => ({
+  maxWidth,
   marginLeft: 'auto',
   marginRight: 'auto',
 }))
@@ -582,7 +596,7 @@ export const AppRoot = styled.div({
   minHeight: '100vh',
 })
 
-export const AppSidebar = styled.aside<{ $isWide?: boolean }>(
+const StyledAppSidebar = styled.aside<{ $isWide?: boolean }>(
   ({ theme, $isWide }) => ({
     position: 'fixed',
     top: 0,
@@ -599,14 +613,20 @@ export const AppSidebar = styled.aside<{ $isWide?: boolean }>(
   }),
 )
 
-export const AppBody = styled.div<{ $isWide?: boolean }>(
-  ({ $isWide }) => ({
-    flex: 1,
-    display: 'flex',
-    flexDirection: 'column',
-    marginLeft: $isWide ? 240 : 0,
-    minHeight: 0,
-  }),
+export const AppSidebar = (props: React.HTMLAttributes<HTMLElement> & { isWide?: boolean }) => (
+  <StyledAppSidebar {...props} $isWide={props.isWide} />
+)
+
+const StyledAppBody = styled.div<{ $isWide?: boolean }>(({ $isWide }) => ({
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  marginLeft: $isWide ? 240 : 0,
+  minHeight: 0,
+}))
+
+export const AppBody = (props: React.HTMLAttributes<HTMLDivElement> & { isWide?: boolean }) => (
+  <StyledAppBody {...props} $isWide={props.isWide} />
 )
 
 export const AppHeader = styled.header(({ theme }) => ({
@@ -629,12 +649,12 @@ export const AppMain = styled.main({
 // ---------------------------------------------------------------------------
 
 export const MenuLink = styled(Link, {
-  shouldForwardProp: prop => prop !== '$active',
-})<{ $active?: boolean }>(({ theme, $active }) => ({
+  shouldForwardProp: prop => prop !== 'active',
+})<{ active?: boolean }>(({ theme, active }) => ({
   display: 'block',
   padding: `${theme.spacing.s}px ${theme.spacing.m}px`,
   borderRadius: theme.spacing.s,
   color: theme.colors.primaryText,
   textDecoration: 'none',
-  background: $active ? theme.colors.highlight : 'transparent',
+  background: active ? theme.colors.highlight : 'transparent',
 }))

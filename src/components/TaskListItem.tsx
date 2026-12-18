@@ -4,6 +4,7 @@ import styled from '@emotion/styled'
 import { sortBy, last } from 'lodash'
 
 import { Text, Icon, IconButton, Spacer, Row, SpacedList, Box } from '.'
+import { shouldForwardBoxProp } from './layout'
 import PointsRemaining from './PointsRemaining'
 import { isCompleted } from '../utils/filters'
 import { DateTime, TaskWithTagsAndCompletions, Completion } from '../types'
@@ -72,22 +73,23 @@ const LastCompletionSection = ({ completions }: { completions: Completion[] }) =
 }
 
 const TaskItemCard = styled(Box, {
-  shouldForwardProp: prop => prop !== '$borderColor' && prop !== '$clickable',
+  shouldForwardProp: prop =>
+    shouldForwardBoxProp(prop) && prop !== 'borderColor' && prop !== 'clickable',
 })<{
-  $borderColor: string
-  $clickable?: boolean
-}>(({ theme, $borderColor, $clickable }) => ({
+  borderColor: string
+  clickable?: boolean
+}>(({ theme, borderColor, clickable }) => ({
   backgroundColor: theme.colors.foreground,
   borderRadius: theme.spacing.s,
   borderLeftWidth: theme.spacing.s,
   borderLeftStyle: 'solid',
-  borderLeftColor: $borderColor,
-  cursor: $clickable ? 'pointer' : undefined,
+  borderLeftColor: borderColor,
+  cursor: clickable ? 'pointer' : undefined,
 }))
 
 const PointBadge = styled(Box, {
-  shouldForwardProp: prop => prop !== '$background',
-})<{ $background?: keyof Theme['colors'] }>(({ theme, $background = 'highlight' }) => ({
+  shouldForwardProp: shouldForwardBoxProp,
+})(({ theme }) => ({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -96,7 +98,7 @@ const PointBadge = styled(Box, {
   height: theme.iconSizes.xlarge,
   minWidth: theme.iconSizes.xlarge,
   borderRadius: theme.spacing.xl,
-  backgroundColor: theme.colors[$background],
+  backgroundColor: theme.colors.highlight,
 }))
 
 const TaskName = styled(Text)({
@@ -137,13 +139,13 @@ const TaskListItem = ({
         e.preventDefault()
         onLongPress?.()
       }}
-      $borderColor={borderColor}
-      $clickable={!!onPress}>
+      borderColor={borderColor}
+      clickable={!!onPress}>
       <Row paddingX="m" paddingY="xs">
         <SpacedList flex={1} spacing="s" spacer={Spacer}>
           <Row>
             {isPinned && <Icon size="small" name="pin" color="pin" />}
-            <PointBadge $background="highlight">
+            <PointBadge>
               <PointsRemaining {...item} />
             </PointBadge>
 
