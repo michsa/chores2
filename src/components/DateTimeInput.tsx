@@ -40,7 +40,7 @@ export const DateTimeInput = ({
   minimumDate,
   maximumDate,
   clearable,
-  onChange,
+  onChange
 }: DateTimeInputProps) => (
   <Row spacing="s" flex={1}>
     <Icon name={icon} />
@@ -69,20 +69,10 @@ export const DateTimeInput = ({
         />
       </Box>
       {value.time && (
-        <IconButton
-          name="x"
-          size="small"
-          onPress={() => onChange({ ...value, time: undefined })}
-        />
+        <IconButton name="x" size="small" onPress={() => onChange({ ...value, time: undefined })} />
       )}
     </Row>
-    {clearable && (
-      <IconButton
-        name="x"
-        size="regular"
-        onPress={() => onChange(undefined)}
-      />
-    )}
+    {clearable && <IconButton name="x" size="regular" onPress={() => onChange(undefined)} />}
   </Row>
 )
 

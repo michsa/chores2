@@ -10,10 +10,7 @@ import { Theme } from '../theme'
 export type SpacingProp = keyof Theme['spacing'] | number | string
 export type ColorProp = keyof Theme['colors'] | string
 
-export const resolveSpace = (
-  theme: Theme,
-  value?: SpacingProp,
-): number | string | undefined => {
+export const resolveSpace = (theme: Theme, value?: SpacingProp): number | string | undefined => {
   if (value === undefined) return undefined
   if (typeof value === 'number') return value
   if (typeof value === 'string' && value in theme.spacing) {
@@ -22,10 +19,7 @@ export const resolveSpace = (
   return value
 }
 
-export const resolveColor = (
-  theme: Theme,
-  value?: ColorProp,
-): string | undefined => {
+export const resolveColor = (theme: Theme, value?: ColorProp): string | undefined => {
   if (value === undefined) return undefined
   if (typeof value === 'string' && value in theme.colors) {
     return theme.colors[value as keyof Theme['colors']]
@@ -112,87 +106,88 @@ export type BoxProps = {
   children?: React.ReactNode
 }
 
-const boxPropNames = new Set<string>(([
-  'flex',
-  'grow',
-  'shrink',
-  'basis',
-  'display',
-  'direction',
-  'gap',
-  'rowGap',
-  'columnGap',
-  'align',
-  'alignSelf',
-  'justify',
-  'wrap',
-  'padding',
-  'paddingX',
-  'paddingY',
-  'paddingTop',
-  'paddingBottom',
-  'paddingLeft',
-  'paddingRight',
-  'margin',
-  'marginX',
-  'marginY',
-  'marginTop',
-  'marginBottom',
-  'marginLeft',
-  'marginRight',
-  'backgroundColor',
-  'color',
-  'borderRadius',
-  'border',
-  'borderTop',
-  'borderBottom',
-  'borderLeft',
-  'borderRight',
-  'borderTopWidth',
-  'borderTopStyle',
-  'borderRightWidth',
-  'borderRightStyle',
-  'borderBottomWidth',
-  'borderBottomStyle',
-  'borderLeftWidth',
-  'borderLeftStyle',
-  'borderColor',
-  'borderTopColor',
-  'borderRightColor',
-  'borderBottomColor',
-  'borderLeftColor',
-  'borderWidth',
-  'borderStyle',
-  'minHeight',
-  'maxHeight',
-  'height',
-  'width',
-  'minWidth',
-  'maxWidth',
-  'overflow',
-  'overflowX',
-  'overflowY',
-  'position',
-  'top',
-  'left',
-  'right',
-  'bottom',
-  'inset',
-  'zIndex',
-  'cursor',
-  'boxShadow',
-  'textAlign',
-  'flexWrap',
-  'touchAction',
-] as const).map(String))
+const boxPropNames = new Set<string>(
+  (
+    [
+      'flex',
+      'grow',
+      'shrink',
+      'basis',
+      'display',
+      'direction',
+      'gap',
+      'rowGap',
+      'columnGap',
+      'align',
+      'alignSelf',
+      'justify',
+      'wrap',
+      'padding',
+      'paddingX',
+      'paddingY',
+      'paddingTop',
+      'paddingBottom',
+      'paddingLeft',
+      'paddingRight',
+      'margin',
+      'marginX',
+      'marginY',
+      'marginTop',
+      'marginBottom',
+      'marginLeft',
+      'marginRight',
+      'backgroundColor',
+      'color',
+      'borderRadius',
+      'border',
+      'borderTop',
+      'borderBottom',
+      'borderLeft',
+      'borderRight',
+      'borderTopWidth',
+      'borderTopStyle',
+      'borderRightWidth',
+      'borderRightStyle',
+      'borderBottomWidth',
+      'borderBottomStyle',
+      'borderLeftWidth',
+      'borderLeftStyle',
+      'borderColor',
+      'borderTopColor',
+      'borderRightColor',
+      'borderBottomColor',
+      'borderLeftColor',
+      'borderWidth',
+      'borderStyle',
+      'minHeight',
+      'maxHeight',
+      'height',
+      'width',
+      'minWidth',
+      'maxWidth',
+      'overflow',
+      'overflowX',
+      'overflowY',
+      'position',
+      'top',
+      'left',
+      'right',
+      'bottom',
+      'inset',
+      'zIndex',
+      'cursor',
+      'boxShadow',
+      'textAlign',
+      'flexWrap',
+      'touchAction'
+    ] as const
+  ).map(String)
+)
 
 export const shouldForwardBoxProp = (prop: string) =>
-  typeof prop !== 'string' ||
-  (!prop.startsWith('$') && !boxPropNames.has(prop))
+  typeof prop !== 'string' || (!prop.startsWith('$') && !boxPropNames.has(prop))
 
-export const Box = styled('div', {
-  shouldForwardProp: shouldForwardBoxProp,
-})<BoxProps>(
+export const Box = styled('div', { shouldForwardProp: shouldForwardBoxProp })<BoxProps>(
   ({
     theme,
     flex,
@@ -263,7 +258,7 @@ export const Box = styled('div', {
     zIndex,
     cursor,
     boxShadow,
-    textAlign,
+    textAlign
   }) => ({
     ...(display !== undefined && { display }),
     ...(flex !== undefined && { flex }),
@@ -273,9 +268,7 @@ export const Box = styled('div', {
     ...(direction !== undefined && { flexDirection: direction }),
     ...(gap !== undefined && { gap: resolveSpace(theme, gap) }),
     ...(rowGap !== undefined && { rowGap: resolveSpace(theme, rowGap) }),
-    ...(columnGap !== undefined && {
-      columnGap: resolveSpace(theme, columnGap),
-    }),
+    ...(columnGap !== undefined && { columnGap: resolveSpace(theme, columnGap) }),
     ...(align !== undefined && { alignItems: align }),
     ...(alignSelf !== undefined && { alignSelf }),
     ...(justify !== undefined && { justifyContent: justify }),
@@ -283,91 +276,59 @@ export const Box = styled('div', {
     ...(padding !== undefined && { padding: resolveSpace(theme, padding) }),
     ...(paddingX !== undefined && {
       paddingLeft: resolveSpace(theme, paddingX),
-      paddingRight: resolveSpace(theme, paddingX),
+      paddingRight: resolveSpace(theme, paddingX)
     }),
     ...(paddingY !== undefined && {
       paddingTop: resolveSpace(theme, paddingY),
-      paddingBottom: resolveSpace(theme, paddingY),
+      paddingBottom: resolveSpace(theme, paddingY)
     }),
-    ...(paddingTop !== undefined && {
-      paddingTop: resolveSpace(theme, paddingTop),
-    }),
-    ...(paddingBottom !== undefined && {
-      paddingBottom: resolveSpace(theme, paddingBottom),
-    }),
-    ...(paddingLeft !== undefined && {
-      paddingLeft: resolveSpace(theme, paddingLeft),
-    }),
-    ...(paddingRight !== undefined && {
-      paddingRight: resolveSpace(theme, paddingRight),
-    }),
+    ...(paddingTop !== undefined && { paddingTop: resolveSpace(theme, paddingTop) }),
+    ...(paddingBottom !== undefined && { paddingBottom: resolveSpace(theme, paddingBottom) }),
+    ...(paddingLeft !== undefined && { paddingLeft: resolveSpace(theme, paddingLeft) }),
+    ...(paddingRight !== undefined && { paddingRight: resolveSpace(theme, paddingRight) }),
     ...(margin !== undefined && { margin: resolveSpace(theme, margin) }),
     ...(marginX !== undefined && {
       marginLeft: resolveSpace(theme, marginX),
-      marginRight: resolveSpace(theme, marginX),
+      marginRight: resolveSpace(theme, marginX)
     }),
     ...(marginY !== undefined && {
       marginTop: resolveSpace(theme, marginY),
-      marginBottom: resolveSpace(theme, marginY),
+      marginBottom: resolveSpace(theme, marginY)
     }),
-    ...(marginTop !== undefined && {
-      marginTop: resolveSpace(theme, marginTop),
-    }),
-    ...(marginBottom !== undefined && {
-      marginBottom: resolveSpace(theme, marginBottom),
-    }),
-    ...(marginLeft !== undefined && {
-      marginLeft: resolveSpace(theme, marginLeft),
-    }),
-    ...(marginRight !== undefined && {
-      marginRight: resolveSpace(theme, marginRight),
-    }),
-    ...(backgroundColor !== undefined && {
-      backgroundColor: resolveColor(theme, backgroundColor),
-    }),
+    ...(marginTop !== undefined && { marginTop: resolveSpace(theme, marginTop) }),
+    ...(marginBottom !== undefined && { marginBottom: resolveSpace(theme, marginBottom) }),
+    ...(marginLeft !== undefined && { marginLeft: resolveSpace(theme, marginLeft) }),
+    ...(marginRight !== undefined && { marginRight: resolveSpace(theme, marginRight) }),
+    ...(backgroundColor !== undefined && { backgroundColor: resolveColor(theme, backgroundColor) }),
     ...(color !== undefined && { color: resolveColor(theme, color) }),
-    ...(borderRadius !== undefined && {
-      borderRadius: resolveSpace(theme, borderRadius),
-    }),
+    ...(borderRadius !== undefined && { borderRadius: resolveSpace(theme, borderRadius) }),
     ...(border !== undefined && { border }),
     ...(borderTop !== undefined && { borderTop }),
     ...(borderBottom !== undefined && { borderBottom }),
     ...(borderLeft !== undefined && { borderLeft }),
     ...(borderRight !== undefined && { borderRight }),
-    ...(borderTopWidth !== undefined && {
-      borderTopWidth: resolveSpace(theme, borderTopWidth),
-    }),
+    ...(borderTopWidth !== undefined && { borderTopWidth: resolveSpace(theme, borderTopWidth) }),
     ...(borderTopStyle !== undefined && { borderTopStyle }),
     ...(borderRightWidth !== undefined && {
-      borderRightWidth: resolveSpace(theme, borderRightWidth),
+      borderRightWidth: resolveSpace(theme, borderRightWidth)
     }),
     ...(borderRightStyle !== undefined && { borderRightStyle }),
     ...(borderBottomWidth !== undefined && {
-      borderBottomWidth: resolveSpace(theme, borderBottomWidth),
+      borderBottomWidth: resolveSpace(theme, borderBottomWidth)
     }),
     ...(borderBottomStyle !== undefined && { borderBottomStyle }),
-    ...(borderLeftWidth !== undefined && {
-      borderLeftWidth: resolveSpace(theme, borderLeftWidth),
-    }),
+    ...(borderLeftWidth !== undefined && { borderLeftWidth: resolveSpace(theme, borderLeftWidth) }),
     ...(borderLeftStyle !== undefined && { borderLeftStyle }),
-    ...(borderColor !== undefined && {
-      borderColor: resolveColor(theme, borderColor),
-    }),
-    ...(borderTopColor !== undefined && {
-      borderTopColor: resolveColor(theme, borderTopColor),
-    }),
+    ...(borderColor !== undefined && { borderColor: resolveColor(theme, borderColor) }),
+    ...(borderTopColor !== undefined && { borderTopColor: resolveColor(theme, borderTopColor) }),
     ...(borderRightColor !== undefined && {
-      borderRightColor: resolveColor(theme, borderRightColor),
+      borderRightColor: resolveColor(theme, borderRightColor)
     }),
     ...(borderBottomColor !== undefined && {
-      borderBottomColor: resolveColor(theme, borderBottomColor),
+      borderBottomColor: resolveColor(theme, borderBottomColor)
     }),
-    ...(borderLeftColor !== undefined && {
-      borderLeftColor: resolveColor(theme, borderLeftColor),
-    }),
-    ...(borderWidth !== undefined && {
-      borderWidth: resolveSpace(theme, borderWidth),
-    }),
+    ...(borderLeftColor !== undefined && { borderLeftColor: resolveColor(theme, borderLeftColor) }),
+    ...(borderWidth !== undefined && { borderWidth: resolveSpace(theme, borderWidth) }),
     ...(borderStyle !== undefined && { borderStyle }),
     ...(minHeight !== undefined && { minHeight }),
     ...(maxHeight !== undefined && { maxHeight }),
@@ -387,19 +348,17 @@ export const Box = styled('div', {
     ...(zIndex !== undefined && { zIndex }),
     ...(cursor !== undefined && { cursor }),
     ...(boxShadow !== undefined && { boxShadow }),
-    ...(textAlign !== undefined && { textAlign }),
-  }),
+    ...(textAlign !== undefined && { textAlign })
+  })
 )
 
 // ---------------------------------------------------------------------------
 // Derived layout primitives
 // ---------------------------------------------------------------------------
 
-export const Column = styled(Box, {
-  shouldForwardProp: shouldForwardBoxProp,
-})({
+export const Column = styled(Box, { shouldForwardProp: shouldForwardBoxProp })({
   display: 'flex',
-  flexDirection: 'column',
+  flexDirection: 'column'
 })
 
 export type SpacedListProps<P extends Record<string, any> = {}> = BoxProps & {
@@ -408,12 +367,12 @@ export type SpacedListProps<P extends Record<string, any> = {}> = BoxProps & {
   spacer?: ComponentType<{ size?: keyof Theme['spacing'] }>
 } & P
 
-export const Spacer = styled('div', {
-  shouldForwardProp: prop => prop !== 'size',
-})<{ size?: keyof Theme['spacing'] }>(({ theme, size = 's' }) => ({
+export const Spacer = styled('div', { shouldForwardProp: prop => prop !== 'size' })<{
+  size?: keyof Theme['spacing']
+}>(({ theme, size = 's' }) => ({
   flex: '0 0 auto',
   width: theme.spacing[size],
-  height: theme.spacing[size],
+  height: theme.spacing[size]
 }))
 
 export const SpacedList = <P extends Record<string, any>>({
@@ -431,15 +390,10 @@ export const SpacedList = <P extends Record<string, any>>({
         {i > 0 && <SpacerComponent size={spacing} />}
         {child}
       </React.Fragment>
-    ) : null,
+    ) : null
   )
 
-  const boxProps = {
-    display: 'flex' as const,
-    direction,
-    align,
-    ...(props as BoxProps),
-  }
+  const boxProps = { display: 'flex' as const, direction, align, ...(props as BoxProps) }
 
   return Component ? (
     <Box as={Component as any} {...boxProps}>
@@ -450,10 +404,7 @@ export const SpacedList = <P extends Record<string, any>>({
   )
 }
 
-export const Row = <P extends Record<string, any>>({
-  children,
-  ...props
-}: SpacedListProps<P>) => (
+export const Row = <P extends Record<string, any>>({ children, ...props }: SpacedListProps<P>) => (
   <SpacedList direction="row" align="center" {...(props as BoxProps)}>
     {children}
   </SpacedList>
@@ -466,26 +417,24 @@ export const Row = <P extends Record<string, any>>({
 export const Section = styled(Box)(({ theme }) => ({
   marginLeft: theme.spacing.m,
   marginRight: theme.spacing.m,
-  marginTop: theme.spacing.s,
+  marginTop: theme.spacing.s
 }))
 
-export const Card = styled(Box, {
-  shouldForwardProp: shouldForwardBoxProp,
-})(({ theme: { spacing, colors } }) => ({
-  backgroundColor: colors.foreground,
-  paddingLeft: spacing.l,
-  paddingRight: spacing.l,
-  paddingTop: spacing.s,
-  paddingBottom: spacing.s,
-  borderRadius: spacing.s,
-  borderColor: colors.highlight,
-}))
+export const Card = styled(Box, { shouldForwardProp: shouldForwardBoxProp })(
+  ({ theme: { spacing, colors } }) => ({
+    backgroundColor: colors.foreground,
+    paddingLeft: spacing.l,
+    paddingRight: spacing.l,
+    paddingTop: spacing.s,
+    paddingBottom: spacing.s,
+    borderRadius: spacing.s,
+    borderColor: colors.highlight
+  })
+)
 
-export const ViewCard = styled(Card, {
-  shouldForwardProp: shouldForwardBoxProp,
-})(({ theme }) => ({
+export const ViewCard = styled(Card, { shouldForwardProp: shouldForwardBoxProp })(({ theme }) => ({
   paddingTop: theme.spacing.m,
-  paddingBottom: theme.spacing.m,
+  paddingBottom: theme.spacing.m
 }))
 
 type DividerProps = {
@@ -493,87 +442,71 @@ type DividerProps = {
   size?: keyof Theme['spacing']
   color?: keyof Theme['colors']
 }
-export const Divider = styled(Box, {
-  shouldForwardProp: shouldForwardBoxProp,
-})<DividerProps>(
+export const Divider = styled(Box, { shouldForwardProp: shouldForwardBoxProp })<DividerProps>(
   ({ direction = 'h', size = 's', color = 'highlight', theme }) => ({
     alignSelf: 'stretch',
     flex: '0 0 auto',
     ...(direction === 'h' && {
       borderBottom: `1px solid ${theme.colors[color]}`,
-      marginBottom: theme.spacing[size],
+      marginBottom: theme.spacing[size]
     }),
     ...(direction === 'v' && {
       borderRight: `1px solid ${theme.colors[color]}`,
-      marginRight: theme.spacing[size],
-    }),
-  }),
+      marginRight: theme.spacing[size]
+    })
+  })
 )
 
-export const Pressable = ({
-  onPress,
-  ...props
-}: BoxProps & { onPress?: () => void }) => (
+export const Pressable = ({ onPress, ...props }: BoxProps & { onPress?: () => void }) => (
   <Box cursor={onPress ? 'pointer' : undefined} onClick={onPress} {...props} />
 )
 
-export const Scrollable = styled(Box, {
-  shouldForwardProp: shouldForwardBoxProp,
-})({
+export const Scrollable = styled(Box, { shouldForwardProp: shouldForwardBoxProp })({
   overflowY: 'auto',
-  minHeight: 0,
+  minHeight: 0
 })
 
-export const Screen = styled(Box, {
-  shouldForwardProp: shouldForwardBoxProp,
-})({
+export const Screen = styled(Box, { shouldForwardProp: shouldForwardBoxProp })({
   flex: 1,
   display: 'flex',
   flexDirection: 'column',
-  minHeight: 0,
+  minHeight: 0
 })
 
-export const Centered = styled(Box, {
-  shouldForwardProp: shouldForwardBoxProp,
-})(({ maxWidth = 720 }: { maxWidth?: number | string }) => ({
-  maxWidth,
-  marginLeft: 'auto',
-  marginRight: 'auto',
-}))
+export const Centered = styled(Box, { shouldForwardProp: shouldForwardBoxProp })(
+  ({ maxWidth = 720 }: { maxWidth?: number | string }) => ({
+    maxWidth,
+    marginLeft: 'auto',
+    marginRight: 'auto'
+  })
+)
 
-export const Floating = styled(Box, {
-  shouldForwardProp: shouldForwardBoxProp,
-})({
+export const Floating = styled(Box, { shouldForwardProp: shouldForwardBoxProp })({
   position: 'fixed',
   left: 0,
   right: 0,
   display: 'flex',
-  justifyContent: 'center',
+  justifyContent: 'center'
 })
 
-export const ErrorBanner = styled(Box, {
-  shouldForwardProp: shouldForwardBoxProp,
-})(({ theme }) => ({
-  padding: theme.spacing.s,
-  color: theme.colors.danger,
-}))
+export const ErrorBanner = styled(Box, { shouldForwardProp: shouldForwardBoxProp })(
+  ({ theme }) => ({ padding: theme.spacing.s, color: theme.colors.danger })
+)
 
 // ---------------------------------------------------------------------------
 // Tabs
 // ---------------------------------------------------------------------------
 
-export const TabBar = styled(Box, {
-  shouldForwardProp: shouldForwardBoxProp,
-})(({ theme }) => ({
+export const TabBar = styled(Box, { shouldForwardProp: shouldForwardBoxProp })(({ theme }) => ({
   flexShrink: 0,
   display: 'flex',
   borderTop: `1px solid ${theme.colors.underline}`,
-  backgroundColor: theme.colors.background,
+  backgroundColor: theme.colors.background
 }))
 
-export const TabButton = styled('button', {
-  shouldForwardProp: prop => prop !== 'active',
-})<{ active?: boolean }>(({ theme, active }) => ({
+export const TabButton = styled('button', { shouldForwardProp: prop => prop !== 'active' })<{
+  active?: boolean
+}>(({ theme, active }) => ({
   flex: 1,
   minHeight: 64,
   backgroundColor: active ? theme.colors.accent : theme.colors.foreground,
@@ -582,36 +515,26 @@ export const TabButton = styled('button', {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  '&:disabled': {
-    cursor: 'default',
-  },
+  '&:disabled': { cursor: 'default' }
 }))
 
 // ---------------------------------------------------------------------------
 // App shell pieces
 // ---------------------------------------------------------------------------
 
-export const AppRoot = styled.div({
-  display: 'flex',
-  minHeight: '100vh',
-})
+export const AppRoot = styled.div({ display: 'flex', minHeight: '100vh' })
 
-const StyledAppSidebar = styled.aside<{ $isWide?: boolean }>(
-  ({ theme, $isWide }) => ({
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    bottom: 0,
-    width: 240,
-    overflowY: 'auto',
-    backgroundColor: theme.colors.background,
-    borderRight: `1px solid ${theme.colors.underline}`,
-    ...(!$isWide && {
-      zIndex: 31,
-      boxShadow: '0 0 16px rgba(0, 0, 0, 0.4)',
-    }),
-  }),
-)
+const StyledAppSidebar = styled.aside<{ $isWide?: boolean }>(({ theme, $isWide }) => ({
+  position: 'fixed',
+  top: 0,
+  left: 0,
+  bottom: 0,
+  width: 240,
+  overflowY: 'auto',
+  backgroundColor: theme.colors.background,
+  borderRight: `1px solid ${theme.colors.underline}`,
+  ...(!$isWide && { zIndex: 31, boxShadow: '0 0 16px rgba(0, 0, 0, 0.4)' })
+}))
 
 export const AppSidebar = (props: React.HTMLAttributes<HTMLElement> & { isWide?: boolean }) => (
   <StyledAppSidebar {...props} $isWide={props.isWide} />
@@ -622,7 +545,7 @@ const StyledAppBody = styled.div<{ $isWide?: boolean }>(({ $isWide }) => ({
   display: 'flex',
   flexDirection: 'column',
   marginLeft: $isWide ? 240 : 0,
-  minHeight: 0,
+  minHeight: 0
 }))
 
 export const AppBody = (props: React.HTMLAttributes<HTMLDivElement> & { isWide?: boolean }) => (
@@ -635,26 +558,22 @@ export const AppHeader = styled.header(({ theme }) => ({
   gap: theme.spacing.s,
   padding: theme.spacing.m,
   backgroundColor: theme.colors.headerBackground,
-  minHeight: 0,
+  minHeight: 0
 }))
 
-export const AppMain = styled.main({
-  flex: 1,
-  display: 'flex',
-  minHeight: 0,
-})
+export const AppMain = styled.main({ flex: 1, display: 'flex', minHeight: 0 })
 
 // ---------------------------------------------------------------------------
 // Menu navigation
 // ---------------------------------------------------------------------------
 
-export const MenuLink = styled(Link, {
-  shouldForwardProp: prop => prop !== 'active',
-})<{ active?: boolean }>(({ theme, active }) => ({
+export const MenuLink = styled(Link, { shouldForwardProp: prop => prop !== 'active' })<{
+  active?: boolean
+}>(({ theme, active }) => ({
   display: 'block',
   padding: `${theme.spacing.s}px ${theme.spacing.m}px`,
   borderRadius: theme.spacing.s,
   color: theme.colors.primaryText,
   textDecoration: 'none',
-  background: active ? theme.colors.highlight : 'transparent',
+  background: active ? theme.colors.highlight : 'transparent'
 }))

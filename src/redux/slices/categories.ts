@@ -3,7 +3,7 @@ import { Category } from '../../types'
 import { State } from '../store'
 
 const categoriesAdapter = createEntityAdapter<Category>({
-  sortComparer: (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0),
+  sortComparer: (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
 })
 
 const initialState = categoriesAdapter.getInitialState()
@@ -16,13 +16,11 @@ const tasks = createSlice({
     remove: categoriesAdapter.removeOne,
     update: categoriesAdapter.updateOne,
     upsert: categoriesAdapter.upsertOne,
-    upsertMany: categoriesAdapter.upsertMany,
-  },
+    upsertMany: categoriesAdapter.upsertMany
+  }
 })
 
-const selectors = categoriesAdapter.getSelectors(
-  (state: State) => state.categories
-)
+const selectors = categoriesAdapter.getSelectors((state: State) => state.categories)
 
 const { reducer, actions } = tasks
 export { reducer, actions, selectors }

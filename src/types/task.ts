@@ -31,11 +31,7 @@ type BaseTaskSettings = {
 // a TaskSettings object has a `deadline`, it must also have `deadlineWarning`
 // and cannot also have `scheduled`.
 
-type ScheduledSettings = {
-  scheduled: DateTime
-  deadline?: undefined
-  deadlineWarning?: undefined
-}
+type ScheduledSettings = { scheduled: DateTime; deadline?: undefined; deadlineWarning?: undefined }
 interface DeadlineSettings {
   deadline: DateTime
   deadlineWarning: Interval
@@ -73,14 +69,9 @@ export type OneTimeTaskSettings = BaseTaskSettings &
   (ScheduledSettings | DeadlineSettings | UnscheduledSettings)
 
 /** Bucket tasks are a special case of unscheduled tasks, since they don't have points */
-export type BucketTaskSettings = BaseTaskSettings &
-  BucketSettings &
-  UnscheduledSettings
+export type BucketTaskSettings = BaseTaskSettings & BucketSettings & UnscheduledSettings
 
-export type TaskSettings =
-  | RecurringTaskSettings
-  | OneTimeTaskSettings
-  | BucketTaskSettings
+export type TaskSettings = RecurringTaskSettings | OneTimeTaskSettings | BucketTaskSettings
 
 // Additional types for different kinds of TaskSettings based on
 // scheduled/deadline dates.
@@ -97,17 +88,13 @@ export type DeadlineTaskSettings = BaseTaskSettings &
   (RecurringSettings | OneTimeSettings)
 
 /** Unscheduled tasks cannot be recurring */
-export type UnscheduledTaskSettings = BaseTaskSettings &
-  UnscheduledSettings &
-  OneTimeSettings
+export type UnscheduledTaskSettings = BaseTaskSettings & UnscheduledSettings & OneTimeSettings
 
 // we use default values for all task properties (eg, `name` is defaulted to an
 // empty string, `priority` is defaulted to 0), so a blank input for a new task
 // is still a valid TaskSettings object. in EditTask, we then validate the form
 // before submission, to check for correctly-typed but empty inputs like 0 & ''.
-export type TaskSettingsInput<T extends TaskSettings = TaskSettings> = T & {
-  tagNames: string[]
-}
+export type TaskSettingsInput<T extends TaskSettings = TaskSettings> = T & { tagNames: string[] }
 
 export type Task<S extends BaseTaskSettings = TaskSettings> = {
   id: TaskID
@@ -118,11 +105,9 @@ export type Task<S extends BaseTaskSettings = TaskSettings> = {
   runningPoints: number
 }
 
-export type TaskWithTags<S extends BaseTaskSettings = TaskSettings> =
-  Task<S> & { tags: Tag[] }
-export type TaskWithCompletions<S extends BaseTaskSettings = TaskSettings> =
-  Task<S> & { completions: Completion[] }
-export type TaskWithTagsAndCompletions<
-  S extends BaseTaskSettings = TaskSettings
-> = TaskWithTags<S> & TaskWithCompletions<S>
-
+export type TaskWithTags<S extends BaseTaskSettings = TaskSettings> = Task<S> & { tags: Tag[] }
+export type TaskWithCompletions<S extends BaseTaskSettings = TaskSettings> = Task<S> & {
+  completions: Completion[]
+}
+export type TaskWithTagsAndCompletions<S extends BaseTaskSettings = TaskSettings> =
+  TaskWithTags<S> & TaskWithCompletions<S>

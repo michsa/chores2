@@ -6,7 +6,7 @@ import React, {
   useLayoutEffect,
   useMemo,
   useRef,
-  useState,
+  useState
 } from 'react'
 import { IconName } from './components/Icon'
 import { Theme } from './theme'
@@ -42,16 +42,12 @@ const HeaderRuntimeContext = createContext<HeaderRuntime>({
   title: undefined,
   setTitle: () => {},
   handlers: {},
-  setHandler: () => {},
+  setHandler: () => {}
 })
 
 export const useHeaderRuntime = () => useContext(HeaderRuntimeContext)
 
-export const HeaderRuntimeProvider = ({
-  children,
-}: {
-  children: React.ReactNode
-}) => {
+export const HeaderRuntimeProvider = ({ children }: { children: React.ReactNode }) => {
   const [title, setTitleState] = useState<string | undefined>(undefined)
   const [handlers, setHandlers] = useState<Record<string, () => void>>({})
 
@@ -69,11 +65,7 @@ export const HeaderRuntimeProvider = ({
     () => ({ title, setTitle, handlers, setHandler }),
     [title, setTitle, handlers, setHandler]
   )
-  return (
-    <HeaderRuntimeContext.Provider value={value}>
-      {children}
-    </HeaderRuntimeContext.Provider>
-  )
+  return <HeaderRuntimeContext.Provider value={value}>{children}</HeaderRuntimeContext.Provider>
 }
 
 /**

@@ -47,10 +47,7 @@ const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
   return (
     <FilterContext.Provider value={selectedFilter}>
       {showFilterControls && (
-        <FilterControls
-          config={selectedFilter?.configs?.[0]}
-          onChange={() => {}}
-        />
+        <FilterControls config={selectedFilter?.configs?.[0]} onChange={() => {}} />
       )}
 
       <ResponsiveTabs tabs={tabs} activeTabId={tab} />

@@ -10,29 +10,18 @@ import {
   Icon,
   Divider,
   Box,
-  Floating,
+  Floating
 } from '../components'
 import FilteredTasks from '../components/FilteredTasks'
 import { FilterContext } from './MultiTaskView'
 
-const SearchBar = ({
-  value,
-  onChange,
-}: {
-  value: string
-  onChange: (value: string) => void
-}) => {
+const SearchBar = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
   const ref = React.useRef<HTMLInputElement>(null)
   return (
     <Row as={Card} spacing="xs">
       <Icon name="search" />
       <Box flex={1}>
-        <TextInput
-          ref={ref}
-          placeholder="Search..."
-          value={value}
-          onChangeText={onChange}
-        />
+        <TextInput ref={ref} placeholder="Search..." value={value} onChangeText={onChange} />
       </Box>
       {!!value && (
         <IconButton

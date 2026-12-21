@@ -2,7 +2,7 @@ import { useState } from 'react'
 import {
   TypedUseSelectorHook,
   useDispatch as baseUseDispatch,
-  useSelector as baseUseSelector,
+  useSelector as baseUseSelector
 } from 'react-redux'
 import type { State, Dispatch } from './redux/store'
 import { mapToObject } from './utils'
@@ -28,13 +28,11 @@ export const useForm = <T extends { [k: string]: any }>(
       (value: T[K]) => {
         console.log(`setField`, { [key]: value })
         setForm(form => onSet({ ...form, [key]: value }))
-      },
+      }
   }
 }
 
-export const useFlag = (
-  initialState: boolean = false
-): [boolean, () => void] => {
+export const useFlag = (initialState: boolean = false): [boolean, () => void] => {
   const [state, setState] = useState<boolean>(initialState)
   const toggle = () => setState(x => !x)
   return [state, toggle]
@@ -56,12 +54,9 @@ export const useFlags = <T extends string>(initialState: T[] = []) => {
     toggle: (x: T, cb: (enabled: T[]) => void = () => {}) => {
       setState(p => ({ ...p, [x]: !p[x] }))
     },
-    enabled: (Object.entries(state) as Array<[T, boolean]>).reduce(
-      (xs, [x, isSet]) => {
-        if (isSet) xs.push(x)
-        return xs
-      },
-      [] as T[]
-    ),
+    enabled: (Object.entries(state) as Array<[T, boolean]>).reduce((xs, [x, isSet]) => {
+      if (isSet) xs.push(x)
+      return xs
+    }, [] as T[])
   }
 }

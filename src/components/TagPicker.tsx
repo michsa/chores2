@@ -19,7 +19,7 @@ const TagPicker = ({
   onChange,
   icon = 'tag',
   excludeTags = [],
-  placeholderText = 'Select tags...',
+  placeholderText = 'Select tags...'
 }: TagPickerProps) => {
   const tags = useSelector(getTags)
   const [selected, setSelected] = useState<string[]>(value)
@@ -33,39 +33,24 @@ const TagPicker = ({
   return (
     <Row>
       <Icon name={icon} />
-      <Box
-        flex={1}
-        borderBottom="1px solid"
-        borderBottomColor="underline"
-        paddingBottom="xs">
+      <Box flex={1} borderBottom="1px solid" borderBottomColor="underline" paddingBottom="xs">
         <TagList
           tags={tags.filter(tag => selected.includes(tag.id))}
-          onPressTag={tag =>
-            setSelected(currentTags => without(currentTags, tag.id))
-          }>
-          <Box
-            height={42}
-            minWidth={100}
-            shrink={1}>
+          onPressTag={tag => setSelected(currentTags => without(currentTags, tag.id))}>
+          <Box height={42} minWidth={100} shrink={1}>
             <Picker
               // remount after each selection so the select snaps back to the
               // placeholder (the picked tag is now shown in the TagList)
               key={selected.length}
               selectedValue=""
               options={[{ label: placeholderText, value: '' }, ...tagOptions]}
-              onValueChange={tag =>
-                tag && setSelected(currentTags => [...currentTags, tag])
-              }
+              onValueChange={tag => tag && setSelected(currentTags => [...currentTags, tag])}
             />
           </Box>
         </TagList>
       </Box>
       {!!value.length && (
-        <IconButton
-          name="delete"
-          size="regular"
-          onPress={() => setSelected([])}
-        />
+        <IconButton name="delete" size="regular" onPress={() => setSelected([])} />
       )}
     </Row>
   )

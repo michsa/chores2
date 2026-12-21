@@ -13,7 +13,7 @@ import { Button, Text, IconButton, Row, Column, MenuLink, Divider } from '.'
  */
 export const MainMenu = ({
   onNavigate,
-  onClose,
+  onClose
 }: {
   onNavigate?: () => void
   onClose?: () => void
@@ -28,11 +28,9 @@ export const MainMenu = ({
   }
 
   const filterList = Object.values(filters).sort((a, b) =>
-    a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
+    a.name < b.name ? -1 : a.name > b.name ? 1 : 0
   )
-  const activeFilter = pathname.startsWith('/tasks/')
-    ? pathname.split('/')[2]
-    : undefined
+  const activeFilter = pathname.startsWith('/tasks/') ? pathname.split('/')[2] : undefined
 
   return (
     <Column padding="m" gap="s" as="nav">

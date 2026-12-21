@@ -5,7 +5,7 @@ import {
   TaskWithCompletions,
   BucketTaskSettings,
   RecurringTaskSettings,
-  OneTimeTaskSettings,
+  OneTimeTaskSettings
 } from '../types/task'
 import { scheduledDate, toDate } from './datetime'
 
@@ -21,9 +21,8 @@ export const composeTaskFilters =
 export const isBucket: TaskFilter = (task): task is Task<BucketTaskSettings> =>
   task.settings.type === 'bucket'
 
-export const isRecurring: TaskFilter = (
-  task
-): task is Task<RecurringTaskSettings> => task.settings.type === 'recurring'
+export const isRecurring: TaskFilter = (task): task is Task<RecurringTaskSettings> =>
+  task.settings.type === 'recurring'
 
 export const isOnce: TaskFilter = (task): task is Task<OneTimeTaskSettings> =>
   task.settings.type === 'once'
@@ -48,8 +47,7 @@ export const isUpcoming: TaskFilter<TaskWithCompletions> = task =>
 
 // ------ utils ------
 
-const isInRange = <T>(f: [T?, T?], x: T) =>
-  (!f[0] || x >= f[0]) && (!f[1] || x <= f[1])
+const isInRange = <T>(f: [T?, T?], x: T) => (!f[0] || x >= f[0]) && (!f[1] || x <= f[1])
 
 const isDateInRange = (f: [DateTime?, DateTime?], x: Date) =>
   (!f[0] || x >= toDate(f[0])) && (!f[1] || x <= toDate(f[1]))
@@ -67,22 +65,18 @@ const filterFunctions: { [K in keyof FilterConfig]: FilterFunction<K> } = {
   type: f => task => f.includes(task.settings.type),
 
   points: f => task =>
-    (!f[0] || task.settings.points >= f[0]) &&
-    (!f[1] || task.settings.points <= f[1]),
-  pointsRemaining: f => task =>
-    isInRange(f, task.settings.points - task.runningPoints),
+    (!f[0] || task.settings.points >= f[0]) && (!f[1] || task.settings.points <= f[1]),
+  pointsRemaining: f => task => isInRange(f, task.settings.points - task.runningPoints),
   hasRunningPoints: f => task => task.runningPoints > 0 === f,
 
   priority: f => task => isInRange(f, task.settings.priority),
 
-  isScheduled: f => task =>
-    (!!task.settings.scheduled || !!task.settings.deadline) === f,
+  isScheduled: f => task => (!!task.settings.scheduled || !!task.settings.deadline) === f,
   hasDeadline: f => task => !!task.settings.deadline === f,
   scheduledAt: f => task => isDateInRange(f, scheduledDate(task)),
 
   isCompleted: f => task => isCompleted(task) === f,
-  lastCompletedAt: f => task =>
-    task.completions.some(c => isDateInRange(f, toDate(c.date))),
+  lastCompletedAt: f => task => task.completions.some(c => isDateInRange(f, toDate(c.date)))
 }
 
 // necessary for types to work
@@ -90,16 +84,13 @@ const getFilterFunction = (key: keyof FilterConfig) =>
   filterFunctions[key] as FilterFunction<typeof key>
 
 /** Processes a single FilterConfig into a TaskFilter. */
-export const processFilterConfig =
-  (config: FilterConfig) => (task: TaskWithCompletions) =>
-    reduce(
-      config,
-      (res, value, key) =>
-        res &&
-        (value === undefined ||
-          getFilterFunction(key as keyof FilterConfig)(value)(task)),
-      true
-    )
+export const processFilterConfig = (config: FilterConfig) => (task: TaskWithCompletions) =>
+  reduce(
+    config,
+    (res, value, key) =>
+      res && (value === undefined || getFilterFunction(key as keyof FilterConfig)(value)(task)),
+    true
+  )
 
 /**
  * Processes a Filter (from state) into a TaskFilter. The filter itself is

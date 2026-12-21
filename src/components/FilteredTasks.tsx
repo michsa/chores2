@@ -11,10 +11,7 @@ import { savePins } from '../redux/thunks'
 import { Filter } from '../types'
 import { calcUrgency } from '../utils'
 
-type Props = {
-  filter: Filter
-  query?: string
-}
+type Props = { filter: Filter; query?: string }
 
 const FOOTER_SPACE = 36 * 2 + 8 // footerButton * 2 + spacer s
 
@@ -31,10 +28,7 @@ const FilteredTasks = ({ filter, query }: Props) => {
   const togglePin = (id: string) =>
     dispatch(savePins(isPinned(id) ? without(pins, id) : [...pins, id]))
 
-  const sortedTasks = sortBy(
-    tasks,
-    t => -calcUrgency(t) - (isPinned(t.id) ? 1000 : 0)
-  )
+  const sortedTasks = sortBy(tasks, t => -calcUrgency(t) - (isPinned(t.id) ? 1000 : 0))
 
   return (
     <Box paddingX="xs">

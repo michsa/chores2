@@ -4,8 +4,6 @@ import { IconButton } from '.'
 
 export const BackButton = () => {
   const navigate = useNavigate()
-  return (
-    <IconButton name="arrow-left" color="text" onPress={() => navigate(-1)} />
-  )
+  return <IconButton name="arrow-left" color="text" onPress={() => navigate(-1)} />
 }
 export default BackButton

@@ -15,7 +15,7 @@ import {
   toDate,
   printInterval,
   differenceInIntervals,
-  scheduledDate,
+  scheduledDate
 } from '../utils'
 import { Theme } from '../theme'
 
@@ -24,28 +24,17 @@ import { Theme } from '../theme'
 const getBucketStats = (task: TaskWithTagsAndCompletions) => {
   const pointsInLastInterval = task.completions.reduce((points, c) => {
     const cDate = toDate(c.date)
-    const diff = differenceInIntervals(
-      task.settings.interval!,
-      new Date(),
-      cDate
-    )
+    const diff = differenceInIntervals(task.settings.interval!, new Date(), cDate)
     const isWithinLastInterval = diff < 1
     return points + (isWithinLastInterval ? c.points : 0)
   }, 0)
 
   const pointsRemaining = task.settings.points - pointsInLastInterval
   const percentRemaining = pointsRemaining / task.settings.points
-  return `${pointsInLastInterval}/${task.settings.points} (${(
-    (1 - percentRemaining) *
-    100
-  ).toFixed(0)}%)`
+  return `${pointsInLastInterval}/${task.settings.points} (${((1 - percentRemaining) * 100).toFixed(0)}%)`
 }
 
-type DetailSectionProps = {
-  icon: string
-  text: any
-  color?: keyof Theme['colors']
-}
+type DetailSectionProps = { icon: string; text: any; color?: keyof Theme['colors'] }
 const DetailSection = ({ icon, text, color }: DetailSectionProps) => (
   <Row spacing="xs">
     <Icon color={color} name={icon as any} size="small" />
@@ -61,9 +50,7 @@ const DateSection = ({
 )
 
 const LastCompletionSection = ({ completions }: { completions: Completion[] }) => {
-  const lastCompletion = last(
-    sortBy(completions, c => toDate(c.date))
-  )
+  const lastCompletion = last(sortBy(completions, c => toDate(c.date)))
   return lastCompletion ? (
     <DateSection
       icon={lastCompletion.isFull ? 'check-circle' : 'circle'}
@@ -74,22 +61,17 @@ const LastCompletionSection = ({ completions }: { completions: Completion[] }) =
 
 const TaskItemCard = styled(Box, {
   shouldForwardProp: prop =>
-    shouldForwardBoxProp(prop) && prop !== 'borderColor' && prop !== 'clickable',
-})<{
-  borderColor: string
-  clickable?: boolean
-}>(({ theme, borderColor, clickable }) => ({
+    shouldForwardBoxProp(prop) && prop !== 'borderColor' && prop !== 'clickable'
+})<{ borderColor: string; clickable?: boolean }>(({ theme, borderColor, clickable }) => ({
   backgroundColor: theme.colors.foreground,
   borderRadius: theme.spacing.s,
   borderLeftWidth: theme.spacing.s,
   borderLeftStyle: 'solid',
   borderLeftColor: borderColor,
-  cursor: clickable ? 'pointer' : undefined,
+  cursor: clickable ? 'pointer' : undefined
 }))
 
-const PointBadge = styled(Box, {
-  shouldForwardProp: shouldForwardBoxProp,
-})(({ theme }) => ({
+const PointBadge = styled(Box, { shouldForwardProp: shouldForwardBoxProp })(({ theme }) => ({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -98,12 +80,10 @@ const PointBadge = styled(Box, {
   height: theme.iconSizes.xlarge,
   minWidth: theme.iconSizes.xlarge,
   borderRadius: theme.spacing.xl,
-  backgroundColor: theme.colors.highlight,
+  backgroundColor: theme.colors.highlight
 }))
 
-const TaskName = styled(Text)({
-  fontSize: 18,
-})
+const TaskName = styled(Text)({ fontSize: 18 })
 
 type Props = {
   isPinned: boolean
@@ -114,23 +94,16 @@ type Props = {
   onLongPress?: () => void
 }
 
-const TaskListItem = ({
-  item,
-  isPinned,
-  onEdit,
-  onComplete,
-  onPress,
-  onLongPress,
-}: Props) => {
+const TaskListItem = ({ item, isPinned, onEdit, onComplete, onPress, onLongPress }: Props) => {
   const theme = useTheme()
 
   const borderColor = isPinned
     ? theme.colors.pin
     : isCompleted(item)
-    ? theme.colors.accent
-    : item.settings.deadline
-    ? theme.colors.danger
-    : theme.colors.highlight
+      ? theme.colors.accent
+      : item.settings.deadline
+        ? theme.colors.danger
+        : theme.colors.highlight
 
   return (
     <TaskItemCard
@@ -149,16 +122,10 @@ const TaskListItem = ({
               <PointsRemaining {...item} />
             </PointBadge>
 
-            {item.settings.type === 'recurring' && (
-              <Icon size="small" name="repeat" />
-            )}
+            {item.settings.type === 'recurring' && <Icon size="small" name="repeat" />}
             <TaskName variant="primary">{item.settings.name}</TaskName>
           </Row>
-          <Row
-            spacing="m"
-            justify="flex-start"
-            flex={0}
-            width="auto">
+          <Row spacing="m" justify="flex-start" flex={0} width="auto">
             {!!item.settings.priority && (
               <DetailSection
                 icon="flag"
@@ -171,26 +138,17 @@ const TaskListItem = ({
               !(item.settings.type === 'bucket') && (
                 <DateSection icon="clock" date={item.createdAt} />
               )}
-            {!!item.completions.length && (
-              <LastCompletionSection completions={item.completions} />
-            )}
+            {!!item.completions.length && <LastCompletionSection completions={item.completions} />}
             {!!item.settings.scheduled && (
               <DateSection icon="calendar" date={item.settings.scheduled} />
             )}
             {!!item.settings.deadline && (
-              <DateSection
-                icon="alert-circle"
-                color="danger"
-                date={item.settings.deadline}
-              />
+              <DateSection icon="alert-circle" color="danger" date={item.settings.deadline} />
             )}
             {item.settings.type === 'recurring' && (
               <DetailSection
                 icon="repeat"
-                text={`${printInterval(
-                  item.settings.interval,
-                  'short'
-                )} (${differenceInIntervals(
+                text={`${printInterval(item.settings.interval, 'short')} (${differenceInIntervals(
                   item.settings.interval,
                   new Date(),
                   scheduledDate(item)
@@ -199,10 +157,7 @@ const TaskListItem = ({
             )}
 
             {item.settings.type === 'bucket' && (
-              <DetailSection
-                icon="repeat"
-                text={printInterval(item.settings.interval, 'short')}
-              />
+              <DetailSection icon="repeat" text={printInterval(item.settings.interval, 'short')} />
             )}
             {item.settings.type === 'bucket' && (
               <DetailSection icon="star" text={getBucketStats(item)} />

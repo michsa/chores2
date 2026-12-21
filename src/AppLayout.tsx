@@ -11,15 +11,10 @@ import {
   AppBody,
   AppHeader,
   AppMain,
-  Box,
+  Box
 } from './components'
 import { useMediaQuery } from './useMediaQuery'
-import {
-  HeaderRuntimeProvider,
-  useHeaderRuntime,
-  RouteHandle,
-  HeaderAction,
-} from './header'
+import { HeaderRuntimeProvider, useHeaderRuntime, RouteHandle, HeaderAction } from './header'
 
 // screens at or above this width get the persistent sidebar; below it, the
 // menu becomes an overlay drawer
@@ -41,12 +36,10 @@ const Shell = () => {
   const closeMenu = isWide ? undefined : closeDrawer
   const showMenu = isWide || drawerOpen
 
-  const actionProps = (
-    a: HeaderAction,
-  ): Pick<IconButtonProps, 'color' | 'variant' | 'size'> => ({
+  const actionProps = (a: HeaderAction): Pick<IconButtonProps, 'color' | 'variant' | 'size'> => ({
     color: a.color,
     variant: a.variant,
-    size: a.size,
+    size: a.size
   })
 
   // Detail pages (`/task/...`) always get a back button. Root pages get the
@@ -56,12 +49,7 @@ const Shell = () => {
   const leading = isDetail ? (
     <BackButton />
   ) : isWide ? null : (
-    <IconButton
-      name="menu"
-      color="text"
-      size="large"
-      onPress={() => setDrawerOpen(true)}
-    />
+    <IconButton name="menu" color="text" size="large" onPress={() => setDrawerOpen(true)} />
   )
 
   return (

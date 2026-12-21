@@ -16,7 +16,7 @@ const palette = {
 
   accent: 'teal',
   danger: 'indianred',
-  pin: 'darksalmon',
+  pin: 'darksalmon'
 }
 
 type ThemeColor =
@@ -33,11 +33,7 @@ type ThemeColor =
 
 type ColorScheme = { [k in ThemeColor]: string }
 
-const highlightColors = {
-  accent: palette.accent,
-  danger: palette.danger,
-  pin: palette.pin,
-}
+const highlightColors = { accent: palette.accent, danger: palette.danger, pin: palette.pin }
 
 const lightColors = {
   ...highlightColors,
@@ -49,7 +45,7 @@ const lightColors = {
   primaryText: palette.black,
   placeholderText: palette.grey2,
   underline: palette.grey1,
-  highlight: palette.grey0,
+  highlight: palette.grey0
 }
 
 const darkColors = {
@@ -62,29 +58,14 @@ const darkColors = {
   primaryText: palette.offWhite,
   placeholderText: palette.grey5,
   underline: palette.grey5,
-  highlight: palette.grey6,
+  highlight: palette.grey6
 }
 
-const spacing = {
-  xxs: 2,
-  xs: 4,
-  s: 8,
-  m: 12,
-  l: 16,
-  xl: 24,
-}
+const spacing = { xxs: 2, xs: 4, s: 8, m: 12, l: 16, xl: 24 }
 
-const sizes = {
-  inputHeight: 46,
-  buttonHeight: 42,
-  headerButtonHeight: 36,
-}
+const sizes = { inputHeight: 46, buttonHeight: 42, headerButtonHeight: 36 }
 
-const fontSizes = {
-  small: 14,
-  regular: 16,
-  large: 20,
-}
+const fontSizes = { small: 14, regular: 16, large: 20 }
 
 const iconSizes = {
   xsmall: 14,
@@ -94,27 +75,13 @@ const iconSizes = {
   header: 24,
   xlarge: 26,
   xxlarge: 30, // for completion checkmarks
-  footerButton: 36,
+  footerButton: 36
 }
 
-const baseTheme = {
-  palette,
-  spacing,
-  sizes,
-  fontSizes,
-  iconSizes,
-}
+const baseTheme = { palette, spacing, sizes, fontSizes, iconSizes }
 
-export const darkTheme = {
-  ...baseTheme,
-  isDark: true,
-  colors: darkColors,
-}
+export const darkTheme = { ...baseTheme, isDark: true, colors: darkColors }
 
-export const lightTheme = {
-  ...baseTheme,
-  isDark: false,
-  colors: lightColors,
-}
+export const lightTheme = { ...baseTheme, isDark: false, colors: lightColors }
 
 export type Theme = typeof lightTheme & typeof darkTheme

@@ -6,12 +6,12 @@ import { Text, Icon } from '.'
 const InlineRow = styled.span(({ theme }) => ({
   display: 'inline-flex',
   gap: theme.spacing.xs,
-  alignItems: 'center',
+  alignItems: 'center'
 }))
 
 export const PointsRemaining = ({
   settings,
-  runningPoints,
+  runningPoints
 }: {
   settings: TaskSettings
   runningPoints: number

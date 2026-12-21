@@ -9,7 +9,7 @@ export const BackButton = () => {
 
 export const PageHeader = ({
   title,
-  actions,
+  actions
 }: {
   title: React.ReactNode
   actions?: React.ReactNode
@@ -21,11 +21,7 @@ export const PageHeader = ({
         {title}
       </Text>
     </Box>
-    {actions && (
-      <Row gap="m">
-        {actions}
-      </Row>
-    )}
+    {actions && <Row gap="m">{actions}</Row>}
   </AppHeader>
 )
 export default PageHeader

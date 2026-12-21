@@ -8,11 +8,7 @@ export type FilterID = string
  * function that takes in a task and returns a boolean. Contains one or more
  * FilterConfigs which are or'd together.
  */
-export type Filter = {
-  name: string
-  id: string
-  configs: FilterConfig[]
-}
+export type Filter = { name: string; id: string; configs: FilterConfig[] }
 
 /**
  * A generic filter that operates on a task and returns a boolean.

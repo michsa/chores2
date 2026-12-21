@@ -1,8 +1,4 @@
-import {
-  createSlice,
-  createEntityAdapter,
-  PayloadAction,
-} from '@reduxjs/toolkit'
+import { createSlice, createEntityAdapter, PayloadAction } from '@reduxjs/toolkit'
 import { Completion, Task, TaskID, DateTime } from '../../types'
 import { State } from '../store'
 
@@ -21,13 +17,7 @@ const tasks = createSlice({
     upsert: tasksAdapter.upsertOne,
     complete: (
       state,
-      {
-        payload,
-      }: PayloadAction<{
-        id: TaskID
-        completion: Completion
-        nextDate?: DateTime
-      }>
+      { payload }: PayloadAction<{ id: TaskID; completion: Completion; nextDate?: DateTime }>
     ) => {
       const task = state.entities[payload.id]!
       const { settings } = task
@@ -42,8 +32,8 @@ const tasks = createSlice({
       } else {
         task.runningPoints += completion.points
       }
-    },
-  },
+    }
+  }
 })
 
 const selectors = tasksAdapter.getSelectors((state: State) => state.tasks)

@@ -18,8 +18,7 @@ export type ButtonProps = {
 } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color' | 'title' | 'onClick'>
 
 const StyledButton = styled('button', {
-  shouldForwardProp: prop =>
-    prop !== 'color' && prop !== 'fontColor' && prop !== 'onPress',
+  shouldForwardProp: prop => prop !== 'color' && prop !== 'fontColor' && prop !== 'onPress'
 })<ButtonProps>(({ theme, color = 'accent', disabled }) => ({
   minHeight: theme.sizes.buttonHeight,
   borderRadius: theme.spacing.s,
@@ -33,9 +32,7 @@ const StyledButton = styled('button', {
   alignItems: 'center',
   justifyContent: 'center',
   cursor: disabled ? 'default' : 'pointer',
-  '&:disabled': {
-    cursor: 'default',
-  },
+  '&:disabled': { cursor: 'default' }
 }))
 
 export const BaseButton = ({
@@ -52,12 +49,7 @@ export const BaseButton = ({
   const theme = useTheme()
   const textColor = fontColor ?? readableText(theme, color)
   return (
-    <StyledButton
-      type="button"
-      disabled={disabled}
-      onClick={onPress}
-      color={color}
-      {...props}>
+    <StyledButton type="button" disabled={disabled} onClick={onPress} color={color} {...props}>
       <Row spacing="xs" justify="center">
         {icon && <Icon name={icon} color={textColor} size={iconSize} />}
         {title && (
@@ -70,7 +62,5 @@ export const BaseButton = ({
   )
 }
 
-export const Button = variants({
-  default: BaseButton,
-})
+export const Button = variants({ default: BaseButton })
 export default Button

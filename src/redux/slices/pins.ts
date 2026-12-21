@@ -10,8 +10,8 @@ const pins = createSlice({
     save(state, action: PayloadAction<PinState>) {
       console.log(`saving pins ${action.payload}`)
       return action.payload
-    },
-  },
+    }
+  }
 })
 
 const { reducer, actions } = pins

@@ -19,8 +19,7 @@ export const gradient = (n: number, start: string, end: string) => {
   return times(n, i => mix(1 - step * i, start, end))
 }
 
-export const maybePlural = (text: string, qty: number) =>
-  qty === 1 ? text : `${text}s`
+export const maybePlural = (text: string, qty: number) => (qty === 1 ? text : `${text}s`)
 
 /* mapToObject transforms an array into an object with one key-value pair for each
  * element in the array. The second and third arguments are functions that get called
@@ -48,11 +47,7 @@ export function mapToObject<T, K extends string | number | symbol, R>(
   valueFn?: (x: T) => R
 ) {
   return valueFn
-    ? mapToObjectWithValue<T, K, ReturnType<typeof valueFn>>(
-        array,
-        keyFn,
-        valueFn
-      )
+    ? mapToObjectWithValue<T, K, ReturnType<typeof valueFn>>(array, keyFn, valueFn)
     : mapToObjectWithValue<T, K, T>(array, keyFn, x => x)
 }
 
@@ -61,8 +56,11 @@ function mapToObjectWithValue<T, K extends string | number | symbol, R>(
   keyFn: (x: T) => K,
   valueFn: (x: T) => R
 ) {
-  return array.reduce((acc, x) => {
-    acc[keyFn(x)] = valueFn(x)
-    return acc
-  }, {} as { [k in K]: R })
+  return array.reduce(
+    (acc, x) => {
+      acc[keyFn(x)] = valueFn(x)
+      return acc
+    },
+    {} as { [k in K]: R }
+  )
 }

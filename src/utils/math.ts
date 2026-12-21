@@ -36,12 +36,7 @@ import { priorityMultiplerMapping } from './priority'
  */
 export const sigmoid = (
   x: number,
-  {
-    b = 0,
-    c = 2,
-    d = 0,
-    k = 0.1,
-  }: { [K in 'b' | 'c' | 'd' | 'k']?: number } = {}
+  { b = 0, c = 2, d = 0, k = 0.1 }: { [K in 'b' | 'c' | 'd' | 'k']?: number } = {}
 ) => c / (1 + Math.exp(k * x - b / 2)) + d
 
 /**
@@ -69,22 +64,14 @@ export const calcUrgency = (task: TaskWithCompletions) => {
 
   let baseUrgency = 1
   if (task.settings.type === 'recurring') {
-    const intervalOffset = differenceInIntervals(
-      task.settings.interval,
-      date,
-      new Date()
-    )
+    const intervalOffset = differenceInIntervals(task.settings.interval, date, new Date())
     baseUrgency = sigmoid(intervalOffset, { k: 0.11, c: 2.5 }) // max priority is 2.5
   }
 
   if (task.settings.type === 'bucket') {
     const pointsInLastInterval = task.completions.reduce((points, c) => {
       const cDate = toDate(c.date)
-      const diff = differenceInIntervals(
-        task.settings.interval!,
-        new Date(),
-        cDate
-      )
+      const diff = differenceInIntervals(task.settings.interval!, new Date(), cDate)
       const isWithinLastInterval = diff < 1
       // console.log({ cDate, diff, isWithinLastInterval })
       return points + (isWithinLastInterval ? c.points : 0)

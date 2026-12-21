@@ -21,13 +21,9 @@ export type TextInputProps = {
   fontSize?: keyof Theme['fontSizes']
 } & React.InputHTMLAttributes<HTMLInputElement>
 
-const BaseTextInput = styled('input', {
-  shouldForwardProp: prop => prop !== 'fontSize',
-})<{ fontSize?: keyof Theme['fontSizes'] }>([
-  inputStyle,
-  ({ theme, fontSize }) =>
-    fontSize ? { fontSize: theme.fontSizes[fontSize] } : {},
-])
+const BaseTextInput = styled('input', { shouldForwardProp: prop => prop !== 'fontSize' })<{
+  fontSize?: keyof Theme['fontSizes']
+}>([inputStyle, ({ theme, fontSize }) => (fontSize ? { fontSize: theme.fontSizes[fontSize] } : {})])
 
 export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
   (

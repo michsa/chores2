@@ -3,7 +3,7 @@ import { Tag } from '../../types'
 import { State } from '../store'
 
 const tagsAdapter = createEntityAdapter<Tag>({
-  sortComparer: (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0),
+  sortComparer: (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
 })
 
 const initialState = tagsAdapter.getInitialState()
@@ -16,8 +16,8 @@ const tasks = createSlice({
     remove: tagsAdapter.removeOne,
     update: tagsAdapter.updateOne,
     upsert: tagsAdapter.upsertOne,
-    upsertMany: tagsAdapter.upsertMany,
-  },
+    upsertMany: tagsAdapter.upsertMany
+  }
 })
 
 const selectors = tagsAdapter.getSelectors((state: State) => state.tags)

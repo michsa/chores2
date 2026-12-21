@@ -32,7 +32,7 @@ import {
   FiTool,
   FiTrash2,
   FiUser,
-  FiX,
+  FiX
 } from 'react-icons/fi'
 import { IoMdStopwatch } from 'react-icons/io'
 import { FaBucket } from 'react-icons/fa6'
@@ -79,7 +79,7 @@ const icons = {
   bucket: FaBucket,
   // material
   '1x-mobiledata': Md1xMobiledata,
-  'filter-1': MdFilter1,
+  'filter-1': MdFilter1
 }
 export type IconName = keyof typeof icons
 
@@ -93,29 +93,20 @@ export type IconProps = Omit<React.SVGAttributes<SVGSVGElement>, 'color' | 'size
 
 const BaseIcon = ({ color = 'text', size = 'regular', name, ...props }: IconProps) => {
   const theme = useTheme()
-  const themeSize =
-    typeof size === 'string' ? get(theme.iconSizes, size, 20) : size
+  const themeSize = typeof size === 'string' ? get(theme.iconSizes, size, 20) : size
   // get the theme color if there is one, else treat it as a plain color string
   const themeColor = get(theme.colors, color, color)
   const Component = icons[name]
   return <Component size={themeSize} color={themeColor} {...props} />
 }
 
-export const SmallIcon = (props: IconProps) => (
-  <BaseIcon color="text" size="small" {...props} />
-)
+export const SmallIcon = (props: IconProps) => <BaseIcon color="text" size="small" {...props} />
 
-const HeaderIconBase = styled(BaseIcon)(({ theme }) => ({
-  padding: theme.spacing.s,
-}))
+const HeaderIconBase = styled(BaseIcon)(({ theme }) => ({ padding: theme.spacing.s }))
 
 export const HeaderIcon = (props: IconProps) => (
   <HeaderIconBase size="header" color="accent" {...props} />
 )
 
-export const Icon = variants({
-  default: BaseIcon,
-  header: HeaderIcon,
-  small: SmallIcon,
-})
+export const Icon = variants({ default: BaseIcon, header: HeaderIcon, small: SmallIcon })
 export default Icon

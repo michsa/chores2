@@ -27,7 +27,7 @@ export const devSeed = () => {
   const tagList: Tag[] = [
     { id: 'tag-home', name: 'home' },
     { id: 'tag-outdoors', name: 'outdoors' },
-    { id: 'tag-health', name: 'health' },
+    { id: 'tag-health', name: 'health' }
   ]
 
   const trash: Task = {
@@ -39,12 +39,12 @@ export const devSeed = () => {
       type: 'recurring',
       interval: { frequency: Frequency.WEEK, count: 1 },
       scheduled: date(0),
-      notes: 'tie the bags tight',
+      notes: 'tie the bags tight'
     },
     createdAt: createdAt(5),
     tagIds: ['tag-home'],
     completionIds: [],
-    runningPoints: 0,
+    runningPoints: 0
   }
   const bathroom: Task = {
     id: 'task-bathroom',
@@ -53,12 +53,12 @@ export const devSeed = () => {
       points: 20,
       priority: 1,
       type: 'once',
-      scheduled: date(-2),
+      scheduled: date(-2)
     },
     createdAt: createdAt(3),
     tagIds: ['tag-home'],
     completionIds: ['c-bathroom'],
-    runningPoints: 0,
+    runningPoints: 0
   }
   const rent: Task = {
     id: 'task-rent',
@@ -69,12 +69,12 @@ export const devSeed = () => {
       type: 'recurring',
       interval: { frequency: Frequency.MONTH, count: 1 },
       deadline: date(3),
-      deadlineWarning: { frequency: Frequency.WEEK, count: 1 },
+      deadlineWarning: { frequency: Frequency.WEEK, count: 1 }
     },
     createdAt: createdAt(20),
     tagIds: [],
     completionIds: [],
-    runningPoints: 0,
+    runningPoints: 0
   }
   const desk: Task = {
     id: 'task-desk',
@@ -83,39 +83,28 @@ export const devSeed = () => {
       points: 20,
       priority: 0,
       type: 'bucket',
-      interval: { frequency: Frequency.WEEK, count: 1 },
+      interval: { frequency: Frequency.WEEK, count: 1 }
     },
     createdAt: createdAt(6),
     tagIds: ['tag-home'],
     completionIds: ['c-desk'],
-    runningPoints: 0,
+    runningPoints: 0
   }
   const chair: Task = {
     id: 'task-chair',
-    settings: {
-      name: 'Fix wobbly chair',
-      points: 10,
-      priority: 1,
-      type: 'once',
-    },
+    settings: { name: 'Fix wobbly chair', points: 10, priority: 1, type: 'once' },
     createdAt: createdAt(10),
     tagIds: [],
     completionIds: [],
-    runningPoints: 0,
+    runningPoints: 0
   }
   const run: Task = {
     id: 'task-run',
-    settings: {
-      name: 'Run 5k',
-      points: 15,
-      priority: -1,
-      type: 'once',
-      scheduled: date(1),
-    },
+    settings: { name: 'Run 5k', points: 15, priority: -1, type: 'once', scheduled: date(1) },
     createdAt: createdAt(2),
     tagIds: ['tag-health', 'tag-outdoors'],
     completionIds: [],
-    runningPoints: 0,
+    runningPoints: 0
   }
 
   const bathroomComplete: Completion = {
@@ -123,14 +112,14 @@ export const devSeed = () => {
     taskId: 'task-bathroom',
     date: date(-1),
     points: 20,
-    isFull: true,
+    isFull: true
   }
   const deskComplete: Completion = {
     id: 'c-desk',
     taskId: 'task-desk',
     date: date(0),
     points: 8,
-    isFull: false,
+    isFull: false
   }
 
   store.dispatch(tags.upsertMany(tagList))

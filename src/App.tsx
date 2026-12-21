@@ -29,41 +29,41 @@ const router = createBrowserRouter([
         element: <MultiTaskView tab="taskList" />,
         handle: header({
           actions: [
-            { id: 'filter', name: 'filter', variant: 'primary', size: 'xlarge', color: 'accent' },
-          ],
-        }),
+            { id: 'filter', name: 'filter', variant: 'primary', size: 'xlarge', color: 'accent' }
+          ]
+        })
       },
       {
         path: '/tasks/:filterId/metrics',
         element: <MultiTaskView tab="metrics" />,
         handle: header({
           actions: [
-            { id: 'filter', name: 'filter', variant: 'primary', size: 'xlarge', color: 'accent' },
-          ],
-        }),
+            { id: 'filter', name: 'filter', variant: 'primary', size: 'xlarge', color: 'accent' }
+          ]
+        })
       },
 
       {
         path: '/task/:id',
-        element: <SingleTaskView tab='details' />,
+        element: <SingleTaskView tab="details" />,
         handle: header({
           actions: [
             { id: 'delete', name: 'trash-2', color: 'danger' },
             { id: 'edit', name: 'edit' },
-            { id: 'complete', name: 'check-circle', variant: 'primary', size: 'xlarge' },
-          ],
-        }),
+            { id: 'complete', name: 'check-circle', variant: 'primary', size: 'xlarge' }
+          ]
+        })
       },
       {
         path: '/task/:id/metrics',
-        element: <SingleTaskView tab='metrics' />,
+        element: <SingleTaskView tab="metrics" />,
         handle: header({
           actions: [
             { id: 'delete', name: 'trash-2', color: 'danger' },
             { id: 'edit', name: 'edit' },
-            { id: 'complete', name: 'check-circle', variant: 'primary', size: 'xlarge' },
-          ],
-        }),
+            { id: 'complete', name: 'check-circle', variant: 'primary', size: 'xlarge' }
+          ]
+        })
       },
 
       {
@@ -71,33 +71,37 @@ const router = createBrowserRouter([
         element: <EditTask />,
         handle: header({
           title: 'Edit Task',
-          actions: [{ id: 'save', name: 'save', variant: 'primary', size: 'xlarge', color: 'accent' }],
-        }),
+          actions: [
+            { id: 'save', name: 'save', variant: 'primary', size: 'xlarge', color: 'accent' }
+          ]
+        })
       },
       {
         path: '/task/new',
         element: <EditTask />,
         handle: header({
           title: 'Add Task',
-          actions: [{ id: 'save', name: 'save', variant: 'primary', size: 'xlarge', color: 'accent' }],
-        }),
+          actions: [
+            { id: 'save', name: 'save', variant: 'primary', size: 'xlarge', color: 'accent' }
+          ]
+        })
       },
       {
         path: '/task/:id/complete',
         element: <EditCompletion />,
         handle: header({
           title: 'Complete Task',
-          actions: [{ id: 'check', name: 'check', variant: 'primary', size: 'xlarge' }],
-        }),
+          actions: [{ id: 'check', name: 'check', variant: 'primary', size: 'xlarge' }]
+        })
       },
 
       { path: '/about', element: <About />, handle: header({ title: 'About' }) },
       { path: '/settings', element: <Settings />, handle: header({ title: 'Settings' }) },
       { path: '/tags', element: <Tags />, handle: header({ title: 'Tags' }) },
 
-      { path: '*', element: <Navigate to="/tasks/_all" replace /> },
-    ],
-  },
+      { path: '*', element: <Navigate to="/tasks/_all" replace /> }
+    ]
+  }
 ])
 
 function App() {

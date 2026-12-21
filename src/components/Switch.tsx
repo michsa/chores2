@@ -1,9 +1,9 @@
 import React from 'react'
 import styled from '@emotion/styled'
 
-const Track = styled('button', {
-  shouldForwardProp: prop => prop !== 'enabled',
-})<{ enabled?: boolean }>(({ theme, enabled }) => ({
+const Track = styled('button', { shouldForwardProp: prop => prop !== 'enabled' })<{
+  enabled?: boolean
+}>(({ theme, enabled }) => ({
   flexShrink: 0,
   width: 40,
   height: 22,
@@ -12,12 +12,12 @@ const Track = styled('button', {
   background: enabled ? theme.colors.accent : theme.colors.underline,
   position: 'relative',
   cursor: 'pointer',
-  transition: 'background 0.15s',
+  transition: 'background 0.15s'
 }))
 
-const Thumb = styled('span', {
-  shouldForwardProp: prop => prop !== 'enabled',
-})<{ enabled?: boolean }>(({ theme, enabled }) => ({
+const Thumb = styled('span', { shouldForwardProp: prop => prop !== 'enabled' })<{
+  enabled?: boolean
+}>(({ theme, enabled }) => ({
   position: 'absolute',
   top: 2,
   left: enabled ? 20 : 2,
@@ -25,12 +25,12 @@ const Thumb = styled('span', {
   height: 18,
   borderRadius: 9,
   background: theme.isDark ? theme.colors.foreground : '#fff',
-  transition: 'left 0.15s',
+  transition: 'left 0.15s'
 }))
 
 export const Switch = ({
   value,
-  onChange,
+  onChange
 }: {
   value: boolean
   onChange: (value: boolean) => void

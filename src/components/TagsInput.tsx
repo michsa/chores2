@@ -2,7 +2,18 @@ import React, { useEffect, useState } from 'react'
 
 import { useSelector } from '../hooks'
 import { getTags } from '../redux/selectors'
-import { TextInput, TextInputProps, Spacer, Card, Row, Icon, SpacedList, Text, Pressable, Box } from '.'
+import {
+  TextInput,
+  TextInputProps,
+  Spacer,
+  Card,
+  Row,
+  Icon,
+  SpacedList,
+  Text,
+  Pressable,
+  Box
+} from '.'
 import { exists } from '../utils'
 
 export type TagsInputProps = Omit<TextInputProps, 'value'> & {
@@ -27,21 +38,16 @@ const useSelectedTags = (initial: string[]) => {
   })
   // used when picking an existing tag from the list.
   // the selected tag replaces the last element of the input.
-  const selectTag = (tag: string) =>
-    setSelectedTags(current => [...current.slice(0, -1), tag, ''])
+  const selectTag = (tag: string) => setSelectedTags(current => [...current.slice(0, -1), tag, ''])
 
   return { selectedTags, matchingTags, selectTag, setSelectedTags }
 }
 
 export const TagsInput = ({ value, onUpdate, ...props }: TagsInputProps) => {
-  const { selectedTags, matchingTags, selectTag, setSelectedTags } =
-    useSelectedTags(value)
+  const { selectedTags, matchingTags, selectTag, setSelectedTags } = useSelectedTags(value)
   const [showTagList, setShowTagList] = useState(false)
 
-  useEffect(
-    () => onUpdate(selectedTags.map(tag => tag.trim()).filter(exists)),
-    [selectedTags]
-  )
+  useEffect(() => onUpdate(selectedTags.map(tag => tag.trim()).filter(exists)), [selectedTags])
 
   return (
     <Card>

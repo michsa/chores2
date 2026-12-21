@@ -14,13 +14,11 @@ const completions = createSlice({
     add: completionsAdapter.addOne,
     remove: completionsAdapter.removeOne,
     removeMany: completionsAdapter.removeMany,
-    update: completionsAdapter.updateOne,
-  },
+    update: completionsAdapter.updateOne
+  }
 })
 
-const selectors = completionsAdapter.getSelectors(
-  (state: State) => state.completions
-)
+const selectors = completionsAdapter.getSelectors((state: State) => state.completions)
 
 const { reducer, actions } = completions
 export { reducer, actions, selectors }

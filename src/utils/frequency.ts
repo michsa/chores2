@@ -7,28 +7,29 @@ export const frequencyClampFunctions: {
   [Frequency.DAY]: startOfDay,
   [Frequency.WEEK]: startOfWeek,
   [Frequency.MONTH]: startOfMonth,
-  [Frequency.YEAR]: startOfYear,
+  [Frequency.YEAR]: startOfYear
 }
 
 export const frequencyOptions: { label: FrequencyLabel; value: Frequency }[] = [
   { label: 'day', value: Frequency.DAY },
   { label: 'week', value: Frequency.WEEK },
   { label: 'month', value: Frequency.MONTH },
-  { label: 'year', value: Frequency.YEAR },
+  { label: 'year', value: Frequency.YEAR }
 ]
-const frequencyLabels = frequencyOptions.reduce((labels, option) => {
-  labels[option.value] = option.label
-  return labels
-}, {} as { [k in Frequency]: FrequencyLabel })
+const frequencyLabels = frequencyOptions.reduce(
+  (labels, option) => {
+    labels[option.value] = option.label
+    return labels
+  },
+  {} as { [k in Frequency]: FrequencyLabel }
+)
 
 const shortFrequencyLabels = {
   [Frequency.DAY]: 'd',
   [Frequency.WEEK]: 'w',
   [Frequency.MONTH]: 'mo',
-  [Frequency.YEAR]: 'y',
+  [Frequency.YEAR]: 'y'
 }
 
-export const frequencyLabel = (
-  f: Frequency,
-  style: 'long' | 'short' = 'long'
-) => (style === 'long' ? frequencyLabels[f] : shortFrequencyLabels[f])
+export const frequencyLabel = (f: Frequency, style: 'long' | 'short' = 'long') =>
+  style === 'long' ? frequencyLabels[f] : shortFrequencyLabels[f]

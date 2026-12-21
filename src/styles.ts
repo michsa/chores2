@@ -11,8 +11,5 @@ export const inputStyle = ({ theme }: { theme: Theme }) => ({
   fontSize: theme.fontSizes.regular,
   height: theme.sizes.inputHeight,
   color: theme.colors.primaryText,
-  '&::placeholder': {
-    color: theme.colors.placeholderText,
-    opacity: 1,
-  },
+  '&::placeholder': { color: theme.colors.placeholderText, opacity: 1 }
 })

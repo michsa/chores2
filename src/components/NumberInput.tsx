@@ -7,11 +7,7 @@ const useNumericValue = (value?: number | string, allowEmpty: boolean = false) =
   const setValue = (value: string | number) => setStrValue(value.toString())
 
   const n = parseInt(strValue, 10)
-  return {
-    setValue,
-    strValue,
-    numValue: isNaN(n) ? (allowEmpty ? undefined : 0) : n,
-  }
+  return { setValue, strValue, numValue: isNaN(n) ? (allowEmpty ? undefined : 0) : n }
 }
 
 export type NumberInputProps = {

@@ -11,7 +11,7 @@ import {
   TaskID,
   TagID,
   CompletionInput,
-  CompletionID,
+  CompletionID
 } from '../types'
 import { getTask } from './selectors'
 import { Thunk } from './store'
@@ -50,7 +50,7 @@ const createTask =
       tagIds,
       createdAt,
       completionIds: [],
-      runningPoints: 0,
+      runningPoints: 0
     }
     dispatch(tasks.add(newTask))
     return newTask.id
@@ -59,9 +59,7 @@ const createTask =
 const upsertTagsByName =
   (names: string[]): Thunk<Tag[]> =>
   (dispatch, getState) => {
-    const existingTags = names.map(name =>
-      find(getState().tags.entities, { name })
-    )
+    const existingTags = names.map(name => find(getState().tags.entities, { name }))
     const tagsToSave = existingTags.map(
       (t, i) => t ?? { id: `tag-${names[i]}-${Date.now()}`, name: names[i] }
     )
@@ -81,10 +79,7 @@ export const upsertTask =
   }
 
 export const completeTask =
-  (
-    { nextDate, ...input }: CompletionInput,
-    taskId: TaskID
-  ): Thunk<CompletionID> =>
+  ({ nextDate, ...input }: CompletionInput, taskId: TaskID): Thunk<CompletionID> =>
   dispatch => {
     const id = `c-${Date.now()}`
     const completion = { id, taskId, ...input }

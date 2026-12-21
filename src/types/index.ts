@@ -9,14 +9,11 @@ export enum Frequency {
   DAY,
   WEEK,
   MONTH,
-  YEAR,
+  YEAR
 }
 export type FrequencyLabel = 'day' | 'week' | 'month' | 'year'
 
-export type Interval = {
-  frequency: Frequency
-  count: number
-}
+export type Interval = { frequency: Frequency; count: number }
 
 /**
  * used for user-defined dates. date and time are separate because time is
@@ -48,11 +45,7 @@ export type Tag = {
 /* -- CATEGORIES -- */
 
 export type CategoryID = string
-export type Category = {
-  id: CategoryID
-  name: string
-  completions: CompletionID[]
-}
+export type Category = { id: CategoryID; name: string; completions: CompletionID[] }
 
 /* -- COMPLETIONS -- */
 
@@ -66,8 +59,5 @@ export type CompletionInput = {
   // category: CategoryID
 }
 
-export type Completion = {
-  id: CompletionID
-  taskId: TaskID
-} & Omit<CompletionInput, 'nextDate'>
+export type Completion = { id: CompletionID; taskId: TaskID } & Omit<CompletionInput, 'nextDate'>
 export type CompletionWithTask = Completion & { task: Task }

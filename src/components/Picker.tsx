@@ -9,7 +9,7 @@ const NativeSelect = styled.select(({ theme }) => ({
   border: 'none',
   backgroundColor: 'transparent',
   color: theme.colors.primaryText,
-  font: 'inherit',
+  font: 'inherit'
 }))
 
 export type PickerProps<T extends number | string> = {

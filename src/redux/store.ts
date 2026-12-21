@@ -7,14 +7,9 @@ import {
   PERSIST,
   PURGE,
   REGISTER,
-  createMigrate,
+  createMigrate
 } from 'redux-persist'
-import {
-  configureStore,
-  combineReducers,
-  AnyAction,
-  ThunkAction,
-} from '@reduxjs/toolkit'
+import { configureStore, combineReducers, AnyAction, ThunkAction } from '@reduxjs/toolkit'
 import { mapValues } from 'lodash'
 
 import { reducer as tasks } from './slices/tasks'
@@ -29,9 +24,8 @@ import { reducer as filters } from './slices/filters'
 // under Vite's rolldown bundling, so we define the adapter ourselves.)
 const storage = {
   getItem: (key: string) => Promise.resolve(localStorage.getItem(key)),
-  setItem: (key: string, value: string) =>
-    Promise.resolve(localStorage.setItem(key, value)),
-  removeItem: (key: string) => Promise.resolve(localStorage.removeItem(key)),
+  setItem: (key: string, value: string) => Promise.resolve(localStorage.setItem(key, value)),
+  removeItem: (key: string) => Promise.resolve(localStorage.removeItem(key))
 }
 
 const persistConfig = {
@@ -49,35 +43,18 @@ const persistConfig = {
             state.tasks.entities,
             // @ts-ignore
             ({ settings: { notes, description, ...settings }, ...entity }) => {
-              console.log('migrating task', {
-                name: settings.name,
-                notes,
-                description,
-              })
-              return {
-                ...entity,
-                settings: {
-                  notes: notes || description,
-                  ...settings,
-                },
-              }
+              console.log('migrating task', { name: settings.name, notes, description })
+              return { ...entity, settings: { notes: notes || description, ...settings } }
             }
-          ),
-        },
-      }),
+          )
+        }
+      })
     },
     { debug: true }
-  ),
+  )
 }
 
-const reducer = combineReducers({
-  tasks,
-  completions,
-  tags,
-  categories,
-  pins,
-  filters,
-})
+const reducer = combineReducers({ tasks, completions, tags, categories, pins, filters })
 export type State = ReturnType<typeof reducer>
 
 const persistedReducer = persistReducer(persistConfig, reducer)
@@ -89,8 +66,8 @@ const store = configureStore({
       serializableCheck: false, //{
       // ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       // },
-      immutableCheck: false,
-    }),
+      immutableCheck: false
+    })
 })
 
 const persistor = persistStore(store)

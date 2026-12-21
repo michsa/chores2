@@ -12,8 +12,8 @@ const BaseTextarea = styled.textarea(({ theme }) => [
     paddingTop: theme.spacing.s,
     paddingBottom: 0,
     marginTop: 0,
-    overflow: 'hidden',
-  },
+    overflow: 'hidden'
+  }
 ])
 
 export type MultilineTextInputProps = {
@@ -27,7 +27,7 @@ export const MultilineTextInput = ({
   value,
   onChangeText,
   placeholder,
-  style,
+  style
 }: MultilineTextInputProps) => {
   const theme = useTheme()
   const ref = useRef<HTMLTextAreaElement>(null)

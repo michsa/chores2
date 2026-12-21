@@ -7,7 +7,7 @@ import NumberInput from './NumberInput'
 
 const EditRecurrence = ({
   value = { frequency: Frequency.WEEK, count: 1 },
-  onChange,
+  onChange
 }: {
   value?: Interval
   onChange: (r: Interval) => void
@@ -19,10 +19,7 @@ const EditRecurrence = ({
   }, [form])
 
   return (
-    <Row
-      flex={1}
-      minWidth={200}
-      justify="space-around">
+    <Row flex={1} minWidth={200} justify="space-around">
       <Box flex={1}>
         <NumberInput
           value={form.count}
@@ -36,7 +33,7 @@ const EditRecurrence = ({
           onValueChange={setField('frequency')}
           options={frequencyOptions.map(option => ({
             ...option,
-            label: maybePlural(option.label, form.count),
+            label: maybePlural(option.label, form.count)
           }))}
         />
       </Box>

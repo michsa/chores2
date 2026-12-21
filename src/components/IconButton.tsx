@@ -13,33 +13,25 @@ export type IconButtonProps = IconProps & {
   onPress?: () => void
 }
 
+const noForwardProps = ['bg', 'fullSize', 'baseSize', 'onPress', 'variant']
+
 const StyledIconButton = styled('button', {
-  shouldForwardProp: prop =>
-    prop !== 'bg' &&
-    prop !== 'fullSize' &&
-    prop !== 'baseSize' &&
-    prop !== 'onPress' &&
-    prop !== 'variant',
-})<{
-  bg: string
-  fullSize: number
-  baseSize: number
-  disabled?: boolean
-}>(({ bg, fullSize, baseSize }) => ({
-  borderRadius: baseSize,
-  backgroundColor: bg,
-  display: 'flex',
-  width: fullSize,
-  height: fullSize,
-  alignItems: 'center',
-  justifyContent: 'center',
-  padding: 0,
-  border: 'none',
-  cursor: 'pointer',
-  '&:disabled': {
-    cursor: 'default',
-  },
-}))
+  shouldForwardProp: prop => !noForwardProps.includes(prop)
+})<{ bg: string; fullSize: number; baseSize: number; disabled?: boolean }>(
+  ({ bg, fullSize, baseSize }) => ({
+    borderRadius: baseSize,
+    backgroundColor: bg,
+    display: 'flex',
+    width: fullSize,
+    height: fullSize,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 0,
+    border: 'none',
+    cursor: 'pointer',
+    '&:disabled': { cursor: 'default' }
+  })
+)
 
 export const IconButton = ({
   onPress,
@@ -51,13 +43,10 @@ export const IconButton = ({
 }: IconButtonProps) => {
   const theme = useTheme()
   const bg =
-    backgroundColor ??
-    (variant === 'primary' ? get(theme.colors, color, color) : 'transparent')
+    backgroundColor ?? (variant === 'primary' ? get(theme.colors, color, color) : 'transparent')
   const padding = theme.spacing.s
   const baseSize =
-    typeof props.size === 'number'
-      ? props.size
-      : theme.iconSizes[props.size ?? 'regular']
+    typeof props.size === 'number' ? props.size : theme.iconSizes[props.size ?? 'regular']
   const fullSize = baseSize + padding * 2
   return (
     <StyledIconButton

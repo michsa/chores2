@@ -5,10 +5,7 @@ import { sub } from 'date-fns'
 import { useDispatch, useForm, useSelector } from '../hooks'
 import { upsertTask } from '../redux/thunks'
 import { getTaskWithTags } from '../redux/selectors'
-import {
-  TaskSettingsInput,
-  Frequency,
-} from '../types'
+import { TaskSettingsInput, Frequency } from '../types'
 import { priorityOptions, toDateTime } from '../utils'
 import {
   Text,
@@ -21,7 +18,7 @@ import {
   Section,
   Box,
   ErrorBanner,
-  Pressable,
+  Pressable
 } from '../components'
 import { usePageHeaderAction } from '../header'
 import EditRecurrence from '../components/EditRecurrence'
@@ -32,9 +29,7 @@ import Button from '../components/Button'
 import DateTimeInput from '../components/DateTimeInput'
 import Switch from '../components/Switch'
 
-type PartialTaskSettingsInput = Omit<TaskSettingsInput, 'points'> & {
-  points?: number
-}
+type PartialTaskSettingsInput = Omit<TaskSettingsInput, 'points'> & { points?: number }
 
 const defaultDateTime = toDateTime(new Date())
 
@@ -48,7 +43,7 @@ const defaultSetings: PartialTaskSettingsInput = {
   interval: defaultInterval,
   deadlineWarning: defaultInterval,
   notes: '',
-  tagNames: [],
+  tagNames: []
 }
 
 const cleanup = (form: PartialTaskSettingsInput): PartialTaskSettingsInput => {
@@ -129,10 +124,7 @@ const EditTask = () => {
                   <Row>
                     <Icon size="regular" name="bucket" />
                     <Text>Bucket</Text>
-                    <Switch
-                      value={form.type === 'bucket'}
-                      onChange={toggleBucket}
-                    />
+                    <Switch value={form.type === 'bucket'} onChange={toggleBucket} />
                   </Row>
                 </Section>
               </Pressable>
@@ -141,10 +133,7 @@ const EditTask = () => {
               <Row>
                 <Icon size="small" name="calendar" />
                 <Text>per</Text>
-                <EditRecurrence
-                  value={form.interval}
-                  onChange={setField('interval')}
-                />
+                <EditRecurrence value={form.interval} onChange={setField('interval')} />
               </Row>
             )}
           </SpacedList>
@@ -219,20 +208,12 @@ const EditTask = () => {
               )}
               <Row>
                 <Icon size="small" name="repeat" />
-                <Text>
-                  {form.type === 'recurring' ? 'Repeat after' : 'Do not repeat'}
-                </Text>
+                <Text>{form.type === 'recurring' ? 'Repeat after' : 'Do not repeat'}</Text>
                 {form.type === 'recurring' && (
-                  <EditRecurrence
-                    value={form.interval}
-                    onChange={setField('interval')}
-                  />
+                  <EditRecurrence value={form.interval} onChange={setField('interval')} />
                 )}
                 <Pressable flex={1} paddingLeft="xl" onPress={() => toggleRecurring()}>
-                  <Switch
-                    value={form.type === 'recurring'}
-                    onChange={toggleRecurring}
-                  />
+                  <Switch value={form.type === 'recurring'} onChange={toggleRecurring} />
                 </Pressable>
               </Row>
             </SpacedList>
@@ -241,10 +222,7 @@ const EditTask = () => {
 
         <Card>
           <Text>Notes</Text>
-          <MultilineTextInput
-            value={form.notes}
-            onChangeText={setField('notes')}
-          />
+          <MultilineTextInput value={form.notes} onChangeText={setField('notes')} />
         </Card>
       </SpacedList>
     </Box>
