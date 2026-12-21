@@ -1,5 +1,5 @@
 import React, { createContext } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 
 import { usePageHeaderTitle, usePageHeaderAction } from '../header'
 import TaskList from './TaskList'
@@ -13,13 +13,12 @@ import { FilterID, Filter } from '../types'
 export const FilterContext = createContext<Filter>({
   name: 'default filter',
   id: `filter-${Date.now()}`,
-  configs: [],
+  configs: []
 })
 
 export type MultiTaskTab = 'taskList' | 'metrics'
 
 const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
-  const navigate = useNavigate()
   const { filterId = '_all' } = useParams()
 
   const filters = useSelector(getFilters) as { [k: FilterID]: Filter }
@@ -30,22 +29,19 @@ const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
   usePageHeaderTitle(selectedFilter?.name ?? 'Tasks')
   usePageHeaderAction('filter', toggleFilterControls)
 
-  const setTab = (nextId: string) => {
-    const next = nextId as MultiTaskTab
-    navigate(next === 'metrics' ? `/tasks/${filterId}/metrics` : `/tasks/${filterId}`)
-  }
-
   const tabs = [
     {
       id: 'taskList',
       label: 'Tasks',
       content: <TaskList />,
+      route: '/tasks/${filterId}'
     },
     {
       id: 'metrics',
       label: 'Metrics',
       content: <MultiTaskMetrics />,
-    },
+      route: '/tasks/${filterId}/metrics'
+    }
   ]
 
   return (
@@ -57,11 +53,7 @@ const MultiTaskView = ({ tab }: { tab: MultiTaskTab }) => {
         />
       )}
 
-      <ResponsiveTabs
-        tabs={tabs}
-        activeTabId={tab}
-        onTabChange={setTab}
-      />
+      <ResponsiveTabs tabs={tabs} activeTabId={tab} />
     </FilterContext.Provider>
   )
 }

@@ -22,28 +22,22 @@ const SingleTaskView = ({ tab }: { tab: SingleTaskTab }) => {
     navigate('/tasks/_all')
   })
 
-  const setTab = (tabId: string) => navigate(`/task/${id}${tabId === 'metrics' ? '/metrics' : ''}`)
-
   const tabs = [
     {
       id: 'details',
       label: 'Details',
       content: <TaskDetails />,
+      route: `/task/${id}`
     },
     {
       id: 'metrics',
       label: 'Metrics',
       content: <SingleTaskMetrics />,
-    },
+      route: `/task/${id}/metrics`
+    }
   ]
 
-  return (
-    <ResponsiveTabs
-      tabs={tabs}
-      activeTabId={tab}
-      onTabChange={setTab}
-    />
-  )
+  return <ResponsiveTabs tabs={tabs} activeTabId={tab} />
 }
 
 export default SingleTaskView
